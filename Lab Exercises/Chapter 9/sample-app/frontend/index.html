@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Store</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ================================================================
+       Header / Navbar
+  ================================================================ -->
+  <header class="navbar">
+    <div class="navbar__brand">Inventory Store</div>
+    <button class="navbar__cart-btn" id="cartBtn">
+      Cart <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </header>
+
+  <!-- ================================================================
+       Search & Filter Bar
+  ================================================================ -->
+  <div class="controls">
+    <input
+      type="text"
+      id="searchInput"
+      class="controls__search"
+      placeholder="Search products…"
+    />
+    <select id="categorySelect" class="controls__select">
+      <option value="">All Categories</option>
+    </select>
+    <button id="searchBtn" class="controls__btn">Search</button>
+  </div>
+
+  <!-- ================================================================
+       Product Grid
+  ================================================================ -->
+  <main class="container">
+    <p class="results-info" id="resultsInfo"></p>
+    <div class="product-grid" id="productGrid">
+      <p class="loading">Loading products…</p>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <!-- ================================================================
+       Cart Sidebar
+  ================================================================ -->
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar__header">
+      <h2>Your Cart</h2>
+      <button class="cart-sidebar__close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-sidebar__items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-sidebar__footer">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-value" id="cartTotal">£0.00</span>
+      <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Overlay behind cart sidebar -->
+  <div class="overlay" id="overlay"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
