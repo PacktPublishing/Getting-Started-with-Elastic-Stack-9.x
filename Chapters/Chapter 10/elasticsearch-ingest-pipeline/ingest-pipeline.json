@@ -1,0 +1,41 @@
+//PUT _ingest/pipeline/nginx-log-processing
+{
+  "description": "Pipeline to process Nginx logs. GeoIP enrichment",
+  "processors": [
+    {
+      "grok": {
+        "field": "message",
+        "patterns": [
+          """%{IPORHOST:client_ip} %{USER:ident} %{USER:user} \[%{HTTPDATE:timestamp}\] "%{WORD:http_method} %{URIPATHPARAM:url_path} HTTP/%{NUMBER:http_version}" %{NUMBER:status_code:int} %{NUMBER:bytes_sent:int}"""
+        ]
+      }
+    },
+    {
+      "date": {
+        "formats": [
+          "dd/MMM/yyyy:HH:mm:ss Z"
+        ],
+        "field": "timestamp",
+        "target_field": "@timestamp",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "geoip": {
+        "field": "client_ip",
+        "target_field": "geo"
+      }
+    },
+    {
+      "set": {
+        "field": "source",
+        "value": "nginx"
+      }
+    },
+    {
+      "remove": {
+        "field": "message"
+      }
+    }
+  ]
+}
