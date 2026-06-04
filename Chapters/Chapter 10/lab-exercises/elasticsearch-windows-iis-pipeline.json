@@ -1,0 +1,81 @@
+//PUT _ingest/pipeline/iis-log-pipeline
+{
+  "description": "Parse Windows IIS W3C format access logs",
+  "processors": [
+    {
+      "grok": {
+        "field": "message",
+        "patterns": [
+          "%{DATESTAMP_OTHER:iis_timestamp} %{NOTSPACE:service_name} %{NOTSPACE:server_name} %{IP:server_ip} %{WORD:http_method} %{URIPATH:url_path} %{NOTSPACE:query_string} %{NUMBER:server_port:int} %{NOTSPACE:user} %{IP:client_ip} %{NOTSPACE:user_agent} %{NUMBER:status_code:int} %{NUMBER:substatus:int} %{NUMBER:win32_status:int} %{NUMBER:time_taken:int}"
+        ],
+        "pattern_definitions": {
+          "DATESTAMP_OTHER": "%{YEAR}-%{MONTHNUM}-%{MONTHDAY} %{TIME}"
+        },
+        "on_failure": [
+          {
+            "set": {
+              "field": "error.message",
+              "value": "grok failed: {{_ingest.on_failure_message}}"
+            }
+          },
+          {
+            "set": {
+              "field": "error.type",
+              "value": "grok_parse_failure"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "date": {
+        "field": "iis_timestamp",
+        "target_field": "@timestamp",
+        "formats": ["yyyy-MM-dd HH:mm:ss"],
+        "timezone": "UTC",
+        "on_failure": [
+          {
+            "set": {
+              "field": "error.message",
+              "value": "date parse failed: {{_ingest.on_failure_message}}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "set": {
+        "field": "is_error",
+        "value": true,
+        "if": "ctx.status_code >= 400"
+      }
+    },
+    {
+      "set": {
+        "field": "is_error",
+        "value": false,
+        "if": "ctx.is_error == null"
+      }
+    },
+    {
+      "remove": {
+        "field": ["iis_timestamp", "message"],
+        "ignore_missing": true
+      }
+    }
+  ],
+  "on_failure": [
+    {
+      "set": {
+        "field": "pipeline_error",
+        "value": "Pipeline failed: {{_ingest.on_failure_message}}"
+      }
+    },
+    {
+      "set": {
+        "field": "event.outcome",
+        "value": "failure"
+      }
+    }
+  ]
+}
