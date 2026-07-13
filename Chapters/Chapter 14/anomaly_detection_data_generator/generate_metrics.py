@@ -620,7 +620,7 @@ def setup_templates(es: Elasticsearch) -> None:
         body={
             "index_patterns": [f"metrics-system.*-{namespace}"],
             "data_stream":    {},
-            "priority":       200,
+            "priority":       500,
             "composed_of":    [_COMPONENT_TEMPLATE_NAME],
             "_meta": {
                 "description": "Chapter 14 lab — system metrics for ML anomaly detection",
