@@ -67,7 +67,7 @@ CONFIG = {
 
     # Days of metric history to generate.
     # 14 days gives the ML job a solid training baseline before the anomaly.
-    "days": 14,
+    "days": 30,
 
     # Seconds between each metric sample.
     # The real Elastic system integration defaults to 10 s; 60 s keeps
