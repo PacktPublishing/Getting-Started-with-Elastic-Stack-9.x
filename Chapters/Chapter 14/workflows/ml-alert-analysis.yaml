@@ -1,1 +1,87 @@
+name: ML Anomaly - Related Anomaly Case Creation
+description: >
+  Triggered when an ML anomaly detection alert fires. Checks the ML
+  results index for other (lower-scored) anomalies on the same host
+  in the past 30 minutes. If found, raises a case to consolidate
+  investigation instead of leaving them as separate alerts.
+enabled: true
+tags: ["observability", "ml", "anomaly-detection", "case-management"]
 
+triggers:
+  - type: alert
+
+consts:
+  lookback_window: "24 hours"
+  #lookback_window: "30 minutes"
+
+steps:
+  - name: log_incoming_alert
+    type: console
+    with:
+      message: |
+        ML anomaly alert fired.
+        Job: {{ event.alerts[0].kibana.alert.top_records[0].job_id }}
+        Host: {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }}
+        Score: {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_score }}
+        Time: {{ event.alerts[0].kibana.alert.start }}
+
+  - name: check_related_anomalies
+    type: elasticsearch.esql.query
+    with:
+      query: >
+        FROM .ml-anomalies-*
+        | WHERE host.name == "{{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }}"
+        | WHERE timestamp > NOW() - {{ consts.lookback_window  }}
+        | WHERE record_score < {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_score }}
+        | WHERE record_score > 0
+        | KEEP job_id, host.name, record_score, timestamp, function, field_name
+        | SORT timestamp DESC
+
+  - name: set_related_anomalies_results
+    type: data.set
+    with:
+      related_anomalies: "{{ steps.check_related_anomalies.output.values | size}}"
+
+  - name: has_related_anomalies
+    type: if
+    condition: "${{ variables.related_anomalies > 0}}"
+    steps:
+      - name: log_related_found
+        type: console
+        with:
+          message: |
+            Found {{ variables.related_anomalies }} related lower-scored anomalies for {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }} in the last {{ consts.lookback_window }}. Raising a case.
+
+      - name: create_case
+        type: cases.createCase
+        with:
+          description: "Primary alert (score {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_score }}) from job {{ event.alerts[0].kibana.alert.top_records[0].job_id }} on host {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }} coincides with {{ variables.related_anomalies }} additional lower-scored anomalies in the past {{ consts.lookback_window }}. Possible early precursor signals -   recommend investigating as a single incident."
+          owner: "observability"
+          title: "Correlated anomaly cluster - {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }}"
+          tags: ["ml-anomaly", "auto-generated", "correlated"]
+
+      - name: attach_alert_to_case
+        type: cases.addComment
+        with:
+          case_id: "{{  steps.create_case.output.case.id  }}"
+          comment: | 
+            Alert details:
+              type: alert
+              alertId: "{{ event.alerts[0]._id }}"
+              index: "{{ event.alerts[0]._index }}"
+              rule:
+                id: "{{ event.rule.id }}"
+                name: "{{ event.rule.name }}"
+              owner: observability "
+
+  - name: no_related_anomalies
+    type: if
+    condition: "{{ steps.check_related_anomalies.output.values | size }} == 0"
+    steps:
+      - name: log_isolated
+        type: console
+        with:
+          message: >
+            No related lower-scored anomalies found for
+            {{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }} in the past
+            {{ consts.lookback_window }}. Treating as isolated - no case raised.
