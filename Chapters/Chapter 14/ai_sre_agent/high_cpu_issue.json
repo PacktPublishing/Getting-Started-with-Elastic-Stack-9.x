@@ -1,0 +1,28 @@
+POST known_issues/_doc
+{
+  "ticket": {
+    "id": "INC-20260714-0042",
+    "title": "High CPU utilisation on web-server-01",
+    "status": "resolved",
+    "severity": "high",
+    "assignee": "platform-ops-team",
+    "tags": ["cpu", "web-tier", "runaway-process"]
+  },
+  "host": {
+    "name": "web-server-01",
+    "ip": "10.0.1.10"
+  },
+  "summary": "CPU utilisation on web-server-01 climbed to 82–95% over a 90-minute window beginning at 09:00 UTC. The spike was traced to a runaway application worker process that failed to exit after a request timeout. The process was killed manually and the application pool was recycled.",
+  "root_cause": "Application worker process leaked after upstream database connection pool was exhausted. The worker entered a retry loop consuming 100% of one core. Root cause is the database connection pool exhaustion on db-server-01 (see INC-20260713-0039).",
+  "related_tickets": ["INC-20260713-0039"],
+  "remediation": {
+    "steps": [
+      "Identified PID via top — process httpd-worker (PID 18842)",
+      "Killed runaway process: kill -9 18842",
+      "Recycled application worker pool: systemctl restart app-worker",
+      "Confirmed CPU returned to baseline within 5 minutes"
+    ],
+    "automated": false
+  },
+  "prevention": "Add circuit breaker to application worker to terminate self after 3 consecutive upstream connection failures. Ticket raised: DEV-4471."
+}
