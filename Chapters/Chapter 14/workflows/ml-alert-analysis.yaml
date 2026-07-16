@@ -12,7 +12,7 @@ triggers:
 
 consts:
   lookback_window: "24 hours"
-  #lookback_window: "30 minutes"
+  lookback_window_url: "24%20hours"
 
 steps:
   - name: log_incoming_alert
@@ -73,6 +73,7 @@ steps:
                 id: "{{ event.rule.id }}"
                 name: "{{ event.rule.name }}"
               owner: observability "
+              ml_viewer: https://68.218.153.171:5601/app/ml/timeseriesexplorer?_g=(ml:(jobIds:!({{ event.alerts[0].kibana.alert.top_records[0].job_id }})),refreshInterval:(display:Off,pause:!t,value:0),time:(from:{{ consts.lookback_window_url }}%20ago,mode:absolute,to:now))&_a=(timeseriesexplorer:(mlTimeSeriesExplorer:(detectorIndex:0,entities:({{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }}),zoom:(from:%272026-07-10T08:30:00.000Z%27,to:%272026-07-11T09:30:00.000Z%27))))
 
   - name: no_related_anomalies
     type: if
