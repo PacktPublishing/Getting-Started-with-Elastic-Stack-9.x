@@ -1,4 +1,3 @@
-POST known_issues/_doc
 {
   "ticket": {
     "id": "INC-20260714-0042",
