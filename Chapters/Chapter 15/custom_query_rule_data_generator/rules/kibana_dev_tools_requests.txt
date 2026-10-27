@@ -1,0 +1,104 @@
+# =============================================================================
+# Chapter 15 — Custom query rule: SSH Login as Root
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The rule body below is a minimal version: it contains only what is needed
+# to run the rule. custom_query_ssh_root_login.json (and the .ndjson import
+# file) also include the investigation guide, MITRE ATT&CK mapping and tags.
+# Use one method or the other: both use the same rule_id, so creating a rule
+# that already exists returns a 409 conflict.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data is present
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-system.auth-ch15query
+    | STATS events = COUNT(*) BY process.name, event.outcome
+    | SORT process.name, event.outcome
+  """
+}
+
+# Every SSH login, grouped by account and result. Only the attack is a
+# successful login as root.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-system.auth-ch15query
+    | WHERE event.action == "ssh_login"
+    | STATS logins = COUNT(*) BY user.name, event.outcome
+    | SORT user.name, event.outcome
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Try the KQL query first
+#    The rule's KQL is converted to Elasticsearch Query DSL. This search is the
+#    equivalent, and should return only the historic attack.
+# -----------------------------------------------------------------------------
+
+GET logs-system.auth-ch15query/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "event.category": "authentication" } },
+        { "term": { "event.action":   "ssh_login" } },
+        { "term": { "event.outcome":  "success" } },
+        { "term": { "user.name":      "root" } }
+      ]
+    }
+  },
+  "_source": ["@timestamp", "host.name", "user.name", "source.ip", "message"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Create the rule
+# -----------------------------------------------------------------------------
+
+POST kbn:/api/detection_engine/rules
+{
+  "rule_id": "c15-query-ssh-root-login",
+  "name": "Chapter 15 - SSH Login as Root",
+  "description": "Detects a successful SSH login to a Linux host using the root account.",
+  "type": "query",
+  "language": "kuery",
+  "index": ["logs-system.auth-*"],
+  "query": "event.category : \"authentication\" and event.action : \"ssh_login\" and event.outcome : \"success\" and user.name : \"root\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "interval": "5m",
+  "from": "now-9m",
+  "enabled": true,
+  "tags": ["Chapter 15", "Custom Rule", "Rule Type: Custom Query"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Check the alerts after running: python generate_custom_query_rule_data.py --attack
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 1 hour
+      AND kibana.alert.rule.rule_id == "c15-query-ssh-root-login"
+    | STATS alerts = COUNT(*) BY kibana.alert.rule.name, host.name, source.ip
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Delete the rule when you have finished
+# -----------------------------------------------------------------------------
+
+DELETE kbn:/api/detection_engine/rules?rule_id=c15-query-ssh-root-login

@@ -1,0 +1,107 @@
+# =============================================================================
+# Chapter 15 — Prebuilt rules: User Account Creation (Windows) and
+#              Linux User Account Creation
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The usual way to install prebuilt rules is the Kibana UI:
+#   Security > Rules > Detection rules (SIEM) > Add Elastic rules
+# These requests do the same thing from Console.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data is present
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch15prebuilt, logs-system.auth-ch15prebuilt
+    | STATS events = COUNT(*) BY data_stream.dataset, host.name
+    | SORT data_stream.dataset, host.name
+  """
+}
+
+# Windows: every "net user" command. Only the attack has /add.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch15prebuilt
+    | WHERE process.name == "net.exe"
+    | KEEP @timestamp, host.name, user.name, process.command_line
+    | SORT @timestamp DESC
+    | LIMIT 20
+  """
+}
+
+# Linux: account-management events. Only the attack's "new user" line has
+# event.type user AND creation; the group creation and password change do not.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-system.auth-ch15prebuilt
+    | WHERE event.action IN ("user-created", "group-created", "password-changed")
+    | KEEP @timestamp, event.action, event.type, user.name, user.target.name, group.name, message
+    | SORT @timestamp
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Install and enable the two prebuilt rules
+# -----------------------------------------------------------------------------
+
+# Install the prebuilt rules package. This installs every Elastic rule
+# (disabled), which is why the book uses the UI to install just these two.
+PUT kbn:/api/detection_engine/rules/prepackaged
+
+# Look at the installed rules
+GET kbn:/api/detection_engine/rules?rule_id=1aa9181a-492b-4c01-8b16-fa0735786b2b
+GET kbn:/api/detection_engine/rules?rule_id=edfd5ca9-9d6c-44d9-b615-1e56b920219c
+
+# Enable them
+PATCH kbn:/api/detection_engine/rules
+{
+  "rule_id": "1aa9181a-492b-4c01-8b16-fa0735786b2b",
+  "enabled": true
+}
+
+PATCH kbn:/api/detection_engine/rules
+{
+  "rule_id": "edfd5ca9-9d6c-44d9-b615-1e56b920219c",
+  "enabled": true
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Check the alerts after running: python generate_prebuilt_rules_data.py --attack
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 1 hour
+      AND kibana.alert.rule.rule_id IN ("1aa9181a-492b-4c01-8b16-fa0735786b2b", "edfd5ca9-9d6c-44d9-b615-1e56b920219c")
+    | STATS alerts = COUNT(*) BY kibana.alert.rule.name, host.name
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Disable the rules when you have finished
+# -----------------------------------------------------------------------------
+
+PATCH kbn:/api/detection_engine/rules
+{
+  "rule_id": "1aa9181a-492b-4c01-8b16-fa0735786b2b",
+  "enabled": false
+}
+
+PATCH kbn:/api/detection_engine/rules
+{
+  "rule_id": "edfd5ca9-9d6c-44d9-b615-1e56b920219c",
+  "enabled": false
+}

@@ -1,0 +1,117 @@
+# =============================================================================
+# Chapter 15 — Custom EQL rule:
+#              Office Application Spawns Shell That Connects Externally
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The rule body below is a minimal version: it contains only what is needed
+# to run the rule. custom_eql_office_shell_external_connection.json (and the
+# .ndjson import file) also include the investigation guide, MITRE ATT&CK
+# mapping and tags. Use one method or the other: both use the same rule_id,
+# so creating a rule that already exists returns a 409 conflict.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data is present
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.*-ch15eql
+    | STATS events = COUNT(*) BY data_stream.dataset, host.name
+    | SORT data_stream.dataset, host.name
+  """
+}
+
+# Every process started by an Office application. Only the attack starts a
+# shell; printing starts splwow64.exe.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch15eql
+    | WHERE process.parent.name IN ("WINWORD.EXE", "EXCEL.EXE", "OUTLOOK.EXE")
+    | STATS starts = COUNT(*) BY process.parent.name, process.name
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Try the EQL query first (search the last week of data)
+# -----------------------------------------------------------------------------
+
+GET logs-endpoint.events.process-ch15eql,logs-endpoint.events.network-ch15eql/_eql/search
+{
+  "query": """
+sequence by host.id with maxspan=1m
+  [process where host.os.type == "windows" and event.type == "start" and
+     process.parent.name : ("winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe") and
+     process.name : ("powershell.exe", "pwsh.exe", "cmd.exe", "mshta.exe", "wscript.exe", "cscript.exe")
+  ] by process.entity_id
+  [network where host.os.type == "windows" and event.action == "connection_attempted" and
+     not cidrmatch(destination.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8")
+  ] by process.entity_id
+""",
+  "filter": {
+    "range": { "@timestamp": { "gte": "now-8d" } }
+  },
+  "fields": ["@timestamp", "host.name", "process.name", "process.parent.name", "destination.ip"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Create the rule
+# -----------------------------------------------------------------------------
+
+POST kbn:/api/detection_engine/rules
+{
+  "rule_id": "c15-eql-office-shell-external-connection",
+  "name": "Chapter 15 - Office Application Spawns Shell That Connects Externally",
+  "description": "Detects a Microsoft Office application starting a shell or script host that connects to a non-private IP address within one minute.",
+  "type": "eql",
+  "language": "eql",
+  "index": [
+    "logs-endpoint.events.process-*",
+    "logs-endpoint.events.network-*"
+  ],
+  "query": """
+sequence by host.id with maxspan=1m
+  [process where host.os.type == "windows" and event.type == "start" and
+     process.parent.name : ("winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe") and
+     process.name : ("powershell.exe", "pwsh.exe", "cmd.exe", "mshta.exe", "wscript.exe", "cscript.exe")
+  ] by process.entity_id
+  [network where host.os.type == "windows" and event.action == "connection_attempted" and
+     not cidrmatch(destination.ip, "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8")
+  ] by process.entity_id
+""",
+  "severity": "high",
+  "risk_score": 73,
+  "interval": "5m",
+  "from": "now-9m",
+  "enabled": true,
+  "tags": ["Chapter 15", "Custom Rule", "Rule Type: Event Correlation (EQL)"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Check the alerts after running: python generate_custom_eql_rule_data.py --attack
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 1 hour
+      AND kibana.alert.rule.rule_id == "c15-eql-office-shell-external-connection"
+    | STATS alerts = COUNT(*) BY kibana.alert.rule.name, host.name
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Delete the rule when you have finished
+# -----------------------------------------------------------------------------
+
+DELETE kbn:/api/detection_engine/rules?rule_id=c15-eql-office-shell-external-connection

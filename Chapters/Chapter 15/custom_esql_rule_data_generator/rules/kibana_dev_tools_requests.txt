@@ -1,0 +1,103 @@
+# =============================================================================
+# Chapter 15 — Custom ES|QL rule: Burst of Discovery Commands on a Host
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The rule body below is a minimal version: it contains only what is needed
+# to run the rule. custom_esql_discovery_burst.json (and the .ndjson import
+# file) also include the investigation guide, MITRE ATT&CK mapping and tags.
+# Use one method or the other: both use the same rule_id, so creating a rule
+# that already exists returns a 409 conflict.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data is present
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch15esql
+    | STATS events = COUNT(*) BY host.name, user.name
+    | SORT host.name
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Try the query first, without the threshold
+#    Over the whole week wks-hr-01 (the historic attack) is at the top with
+#    6 tools. The IT admin on wks-it-01 uses up to 3 across the week, and
+#    only 1 or 2 at a time.
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch15esql
+    | WHERE host.os.type == "windows" AND event.type == "start"
+    | EVAL Esql.process_name = TO_LOWER(process.name)
+    | WHERE Esql.process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
+    | STATS Esql.discovery_tool_count = COUNT_DISTINCT(Esql.process_name),
+            Esql.discovery_tools = VALUES(Esql.process_name)
+        BY host.name, user.name
+    | SORT Esql.discovery_tool_count DESC
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Create the rule
+# -----------------------------------------------------------------------------
+
+POST kbn:/api/detection_engine/rules
+{
+  "rule_id": "c15-esql-discovery-command-burst",
+  "name": "Chapter 15 - Burst of Discovery Commands on a Host",
+  "description": "Detects a single user running four or more different built-in Windows discovery tools on the same host within one rule execution window.",
+  "type": "esql",
+  "language": "esql",
+  "query": """
+FROM logs-endpoint.events.process-*
+| WHERE host.os.type == "windows" AND event.type == "start"
+| EVAL Esql.process_name = TO_LOWER(process.name)
+| WHERE Esql.process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
+| STATS Esql.discovery_tool_count = COUNT_DISTINCT(Esql.process_name),
+        Esql.discovery_tools = VALUES(Esql.process_name),
+        Esql.parent_process_names = VALUES(process.parent.name),
+        Esql.event_count = COUNT(*)
+    BY host.name, user.name
+| WHERE Esql.discovery_tool_count >= 4
+| KEEP host.name, user.name, Esql.*
+""",
+  "severity": "medium",
+  "risk_score": 47,
+  "interval": "5m",
+  "from": "now-9m",
+  "enabled": true,
+  "tags": ["Chapter 15", "Custom Rule", "Rule Type: ES|QL"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Check the alerts after running: python generate_custom_esql_rule_data.py --attack
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 1 hour
+      AND kibana.alert.rule.rule_id == "c15-esql-discovery-command-burst"
+    | STATS alerts = COUNT(*) BY kibana.alert.rule.name, host.name
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Delete the rule when you have finished
+# -----------------------------------------------------------------------------
+
+DELETE kbn:/api/detection_engine/rules?rule_id=c15-esql-discovery-command-burst

@@ -1,0 +1,82 @@
+{
+  "rule_id": "c15-esql-discovery-command-burst",
+  "name": "Chapter 15 - Burst of Discovery Commands on a Host",
+  "description": "Detects a single user running four or more different built-in Windows discovery tools on the same host within one rule execution window. Attackers run these tools in quick succession after gaining access to learn about the user, host, network and domain. Administrators rarely run more than one or two of them together.",
+  "type": "esql",
+  "language": "esql",
+  "query": "FROM logs-endpoint.events.process-*\n| WHERE host.os.type == \"windows\" AND event.type == \"start\"\n| EVAL Esql.process_name = TO_LOWER(process.name)\n| WHERE Esql.process_name IN (\"whoami.exe\", \"ipconfig.exe\", \"systeminfo.exe\", \"net.exe\", \"net1.exe\", \"nltest.exe\", \"tasklist.exe\", \"hostname.exe\", \"quser.exe\", \"netstat.exe\")\n| STATS Esql.discovery_tool_count = COUNT_DISTINCT(Esql.process_name),\n        Esql.discovery_tools = VALUES(Esql.process_name),\n        Esql.parent_process_names = VALUES(process.parent.name),\n        Esql.event_count = COUNT(*)\n    BY host.name, user.name\n| WHERE Esql.discovery_tool_count >= 4\n| KEEP host.name, user.name, Esql.*",
+  "severity": "medium",
+  "risk_score": 47,
+  "interval": "5m",
+  "from": "now-9m",
+  "max_signals": 100,
+  "enabled": true,
+  "author": ["Chapter 15 Lab"],
+  "license": "Elastic License v2",
+  "tags": [
+    "Chapter 15",
+    "Custom Rule",
+    "Domain: Endpoint",
+    "OS: Windows",
+    "Use Case: Threat Detection",
+    "Tactic: Discovery",
+    "Data Source: Elastic Defend",
+    "Rule Type: ES|QL"
+  ],
+  "false_positives": [
+    "Inventory or troubleshooting scripts run by IT staff. Raise the threshold or add an exception for the script's parent process once verified."
+  ],
+  "references": [
+    "https://attack.mitre.org/tactics/TA0007/"
+  ],
+  "note": "## Triage and analysis\n\n### Investigating Burst of Discovery Commands on a Host\n\nThe alert lists the discovery tools that were run (`Esql.discovery_tools`), how many distinct tools were seen (`Esql.discovery_tool_count`) and the processes that launched them (`Esql.parent_process_names`).\n\n### Possible investigation steps\n\n- Check the parent process. Discovery tools launched by `explorer.exe` or `cmd.exe` in an interactive admin session are expected; tools launched by `powershell.exe` started from an Office application are not.\n- In **Discover** or **Timeline**, query `logs-endpoint.events.process-*` for the host and user around the alert time to see the full command lines.\n- Look for related alerts on the same host, such as suspicious child processes of Office applications or new user accounts being created.\n\n### Response and remediation\n\n- If the activity is not attributable to an administrator, isolate the host and investigate the parent process chain.",
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0007",
+        "name": "Discovery",
+        "reference": "https://attack.mitre.org/tactics/TA0007/"
+      },
+      "technique": [
+        {
+          "id": "T1033",
+          "name": "System Owner/User Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1033/"
+        },
+        {
+          "id": "T1016",
+          "name": "System Network Configuration Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1016/"
+        },
+        {
+          "id": "T1082",
+          "name": "System Information Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1082/"
+        },
+        {
+          "id": "T1069",
+          "name": "Permission Groups Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1069/",
+          "subtechnique": [
+            {
+              "id": "T1069.002",
+              "name": "Domain Groups",
+              "reference": "https://attack.mitre.org/techniques/T1069/002/"
+            }
+          ]
+        },
+        {
+          "id": "T1482",
+          "name": "Domain Trust Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1482/"
+        },
+        {
+          "id": "T1057",
+          "name": "Process Discovery",
+          "reference": "https://attack.mitre.org/techniques/T1057/"
+        }
+      ]
+    }
+  ]
+}

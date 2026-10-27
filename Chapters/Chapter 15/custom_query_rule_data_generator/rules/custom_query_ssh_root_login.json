@@ -1,0 +1,60 @@
+{
+  "rule_id": "c15-query-ssh-root-login",
+  "name": "Chapter 15 - SSH Login as Root",
+  "description": "Detects a successful SSH login to a Linux host using the root account. Signing in directly as root bypasses individual accountability, and is a common goal of password-guessing attacks against internet-facing servers. Administrators should sign in with their own account and use sudo instead.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "logs-system.auth-*"
+  ],
+  "query": "event.category : \"authentication\" and event.action : \"ssh_login\" and event.outcome : \"success\" and user.name : \"root\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "interval": "5m",
+  "from": "now-9m",
+  "max_signals": 100,
+  "enabled": true,
+  "author": ["Chapter 15 Lab"],
+  "license": "Elastic License v2",
+  "tags": [
+    "Chapter 15",
+    "Custom Rule",
+    "Domain: Endpoint",
+    "OS: Linux",
+    "Use Case: Threat Detection",
+    "Tactic: Initial Access",
+    "Data Source: System",
+    "Rule Type: Custom Query"
+  ],
+  "false_positives": [
+    "Break-glass access by an administrator when sudo is unavailable. Confirm with the administrator and record the reason."
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1078/003/"
+  ],
+  "note": "## Triage and analysis\n\n### Investigating SSH Login as Root\n\nThe alert shows the server (`host.name`), the address the login came from (`source.ip`) and the sign-in method (`system.auth.ssh.method`: `password` or `publickey`).\n\n### Possible investigation steps\n\n- Check whether `source.ip` is an internal administrator workstation or an internet address.\n- In **Discover**, search `logs-system.auth-*` for `user.name : \"root\" and source.ip : <address>` to see whether failed attempts came before the success. Several failures followed by a success suggest password guessing.\n- Review what happened on the host after the login.\n\n### Response and remediation\n\n- If the login is not expected, isolate the host, change the root password and review authorized SSH keys.\n- Disable direct root login over SSH (`PermitRootLogin no` in `/etc/ssh/sshd_config`).",
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0001",
+        "name": "Initial Access",
+        "reference": "https://attack.mitre.org/tactics/TA0001/"
+      },
+      "technique": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "reference": "https://attack.mitre.org/techniques/T1078/",
+          "subtechnique": [
+            {
+              "id": "T1078.003",
+              "name": "Local Accounts",
+              "reference": "https://attack.mitre.org/techniques/T1078/003/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
