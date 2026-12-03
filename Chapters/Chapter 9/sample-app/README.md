@@ -12,7 +12,13 @@ that comes later in the chapter.
 ### Prerequisites
 
 The setup script uses `apt` and `systemd`, so you need a **Linux machine
-running Ubuntu 22.04 or 24.04**.  If you are on Windows, choose one of:
+running Ubuntu 22.04 or 24.04**. For the Chapter 9 exercises, use the virtual
+machine described in the chapter's *Technical requirements* (Ubuntu 24.04 LTS,
+at least 2 vCPUs, 4 GB RAM, and 128 GB storage, with Docker and Python
+installed). The same machine later runs the MySQL connector and the Open
+Crawler.
+
+If you are on Windows, any of these will also run the application:
 
 - **WSL 2** with an Ubuntu distro (note: `systemd` must be enabled in WSL)
 - **A local VM** — VirtualBox or Hyper-V with an Ubuntu image (most reliable
@@ -22,14 +28,15 @@ running Ubuntu 22.04 or 24.04**.  If you are on Windows, choose one of:
 
 ### 1 — Copy the project to your Linux machine
 
-From your Windows machine, use `scp` to transfer the folder:
+Download or clone this repository, then copy the `Chapters/Chapter 9/sample-app`
+folder to the Linux machine, for example with `scp`:
 
 ```bash
-scp -r "Chapter 9 Setup" user@your-server:~/
+scp -r "Chapters/Chapter 9/sample-app" user@your-server:~/
 ```
 
-Or if you are using WSL / a local VM, copy the folder directly into the
-Linux filesystem.
+If you are using WSL or a local VM, you can copy the folder directly into the
+Linux filesystem, or clone the repository on the machine itself.
 
 ### 2 — Set a strong MySQL root password
 
@@ -43,7 +50,7 @@ MYSQL_ROOT_PASS="change_me_before_deploying"
 ### 3 — Run the setup script
 
 ```bash
-cd "Chapter 9 Setup"
+cd ~/sample-app
 chmod +x setup.sh
 sudo ./setup.sh
 ```
@@ -60,7 +67,9 @@ The script will:
 6. Install and enable the Nginx site configuration.
 7. Register and start a `systemd` service (`inventory-api`) for Flask.
 
-When complete, the script prints the URL where the app is reachable.
+When complete, the script prints the URL where the app is reachable
+(`http://<server-ip>/`). Re-running the script is safe; most steps are
+idempotent.
 
 ### 4 — Verify the services are running
 
@@ -94,7 +103,7 @@ Nginx (port 80)
 ## Project Structure
 
 ```
-Chapter 9 Setup/
+sample-app/
 ├── setup.sh                 # One-shot install & configuration script
 ├── README.md                # This file
 │
