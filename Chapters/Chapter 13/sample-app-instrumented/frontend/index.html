@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inventory Store</title>
   <link rel="stylesheet" href="/css/style.css" />
-  <script src="https://unpkg.com/@elastic/apm-rum/dist/bundles/elastic-apm-rum.umd.min.js" crossorigin></script> 
-  <script> elasticApm.init({ serviceName: 'my-service-name', serverUrl: 'http://40.82.203.91:8200', environment: 'development',}) </script> 
+  <!-- Chapter 13: replace <apm_server_ip> with the IP address of your APM Server (the Fleet Server host).
+       The reader's browser connects to it, so on cloud infrastructure use its public IP address. -->
+  <script src="https://unpkg.com/@elastic/apm-rum/dist/bundles/elastic-apm-rum.umd.min.js" crossorigin></script>
+  <script> elasticApm.init({ serviceName: 'sampleapp-frontend', environment: 'development', serverUrl: 'http://<apm_server_ip>:8200', }) </script>
 </head>
 <body>
 

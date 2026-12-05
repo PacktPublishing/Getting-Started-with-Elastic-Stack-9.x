@@ -43,6 +43,14 @@ APP_DIR="/opt/inventory-api"
 SERVICE_FILE="/etc/systemd/system/inventory-api.service"
 NGINX_SITE="/etc/nginx/sites-available/inventory"
 
+# ── APM Server (Chapter 13): replace <apm_server_ip> with the IP address you ──
+# ── entered in URL when you added the APM integration (port 8200) ───────────
+APM_SERVER_URL="http://<apm_server_ip>:8200"
+if [[ "$APM_SERVER_URL" == *"<"* ]]; then
+  echo "Edit setup.sh first: replace <apm_server_ip> in APM_SERVER_URL with your APM Server address." >&2
+  exit 1
+fi
+
 # ── Database credentials (change before deploying to production) ──────────────
 DB_NAME="inventory"
 DB_USER="inventory_user"
@@ -86,6 +94,9 @@ python3 -m venv "$VENV_DIR"
 info "Installing Python dependencies…"
 "$VENV_DIR/bin/pip" install --quiet --upgrade pip
 "$VENV_DIR/bin/pip" install --quiet -r "$BACKEND_DIR/requirements.txt"
+
+info "Installing OpenTelemetry instrumentation for the detected libraries (EDOT Python)…"
+"$VENV_DIR/bin/edot-bootstrap" --action=install
 
 info "Copying backend source to $APP_DIR…"
 cp "$BACKEND_DIR/app.py" "$APP_DIR/app.py"
@@ -143,7 +154,7 @@ Environment=OTEL_RESOURCE_ATTRIBUTES=service.name=sampleapp-backend,deployment.e
 Environment=OTEL_METRICS_EXPORTER=none
 Environment=OTEL_TRACES_EXPORTER=otlp
 Environment=OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-Environment=OTEL_EXPORTER_OTLP_ENDPOINT=http://172.16.0.15:8200
+Environment=OTEL_EXPORTER_OTLP_ENDPOINT=${APM_SERVER_URL}
 Environment=FLASK_DEBUG=0
 #ExecStart=/opt/inventory-api/venv/bin/python /opt/inventory-api/app.py
 ExecStart=/opt/inventory-api/venv/bin/opentelemetry-instrument /opt/inventory-api/venv/bin/python /opt/inventory-api/app.py
