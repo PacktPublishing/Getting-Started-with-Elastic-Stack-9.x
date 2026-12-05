@@ -1,0 +1,1000 @@
+{"index": {"_index": "songs_semantic", "_id": "song_001"}}
+{"title": "Bye Bye Bye", "artist": "*NSYNC", "album": "No Strings Attached", "year": 2000, "genre": ["Pop", "90S", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_002"}}
+{"title": "It's Gonna Be Me", "artist": "*NSYNC", "album": "No Strings Attached", "year": 2000, "genre": ["Pop", "90S", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_003"}}
+{"title": "Tearin' Up My Heart", "artist": "*NSYNC", "album": "*NSYNC", "year": 1997, "genre": ["Pop", "90S", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_004"}}
+{"title": "Dancing Queen", "artist": "ABBA", "album": "Arrival", "year": 1976, "genre": ["Disco", "Pop", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_005"}}
+{"title": "Mamma Mia", "artist": "ABBA", "album": "ABBA", "year": 1975, "genre": ["Pop", "70S", "Abba"]}
+{"index": {"_index": "songs_semantic", "_id": "song_006"}}
+{"title": "Take A Chance On Me", "artist": "ABBA", "album": "The Album", "year": 1977, "genre": ["Pop", "70S", "Disco"]}
+{"index": {"_index": "songs_semantic", "_id": "song_007"}}
+{"title": "Waterloo", "artist": "ABBA", "album": "Waterloo", "year": 1974, "genre": ["Pop", "70S", "Abba"]}
+{"index": {"_index": "songs_semantic", "_id": "song_008"}}
+{"title": "Back in Black", "artist": "AC/DC", "album": "Back in Black", "year": 1980, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_009"}}
+{"title": "Hells Bells", "artist": "AC/DC", "album": "Back in Black", "year": 1980, "genre": ["Hard Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_010"}}
+{"title": "Highway to Hell", "artist": "AC/DC", "album": "Highway to Hell", "year": 1979, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_011"}}
+{"title": "T.N.T.", "artist": "AC/DC", "album": "T.N.T.", "year": 1975, "genre": ["Hard Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_012"}}
+{"title": "Thunderstruck", "artist": "AC/DC", "album": "The Razors Edge", "year": 1990, "genre": ["Hard Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_013"}}
+{"title": "You Shook Me All Night Long", "artist": "AC/DC", "album": "Back in Black", "year": 1980, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_014"}}
+{"title": "Hello", "artist": "Adele", "album": "25", "year": 2015, "genre": ["Soul", "Pop", "2015"]}
+{"index": {"_index": "songs_semantic", "_id": "song_015"}}
+{"title": "Rolling in the Deep", "artist": "Adele", "album": "21", "year": 2010, "genre": ["Soul", "Pop", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_016"}}
+{"title": "Set Fire to the Rain", "artist": "Adele", "album": "21", "year": 2011, "genre": ["Soul", "Pop", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_017"}}
+{"title": "Skyfall", "artist": "Adele", "album": "Skyfall", "year": 2012, "genre": ["Soundtrack", "Pop", "James Bond"]}
+{"index": {"_index": "songs_semantic", "_id": "song_018"}}
+{"title": "Someone Like You", "artist": "Adele", "album": "21", "year": 2011, "genre": ["Soul", "Adele", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_019"}}
+{"title": "Crazy", "artist": "Aerosmith", "album": "Get a Grip", "year": 1994, "genre": ["Rock", "Classic Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_020"}}
+{"title": "Dream On", "artist": "Aerosmith", "album": "Aerosmith", "year": 1973, "genre": ["Classic Rock", "Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_021"}}
+{"title": "I Don't Want to Miss a Thing", "artist": "Aerosmith", "album": "Armageddon", "year": 1998, "genre": ["Rock", "Classic Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_022"}}
+{"title": "Janie's Got a Gun", "artist": "Aerosmith", "album": "Pump", "year": 1989, "genre": ["Rock", "Classic Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_023"}}
+{"title": "Sweet Emotion", "artist": "Aerosmith", "album": "Toys in the Attic", "year": 1975, "genre": ["Classic Rock", "Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_024"}}
+{"title": "Walk This Way", "artist": "Aerosmith", "album": "Toys in the Attic", "year": 1975, "genre": ["Classic Rock", "Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_025"}}
+{"title": "Down in a Hole", "artist": "Alice in Chains", "album": "Dirt", "year": 1992, "genre": ["Grunge", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_026"}}
+{"title": "Rooster", "artist": "Alice in Chains", "album": "Dirt", "year": 1992, "genre": ["Grunge", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_027"}}
+{"title": "Them Bones", "artist": "Alice in Chains", "album": "Dirt", "year": 1992, "genre": ["Grunge", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_028"}}
+{"title": "Would?", "artist": "Alice in Chains", "album": "Dirt", "year": 1992, "genre": ["Grunge", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_029"}}
+{"title": "Back to Black", "artist": "Amy Winehouse", "album": "Back to Black", "year": 2006, "genre": ["Soul", "Jazz", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_030"}}
+{"title": "Rehab", "artist": "Amy Winehouse", "album": "Back to Black", "year": 2006, "genre": ["Soul", "Jazz", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_031"}}
+{"title": "Chain of Fools", "artist": "Aretha Franklin", "album": "Lady Soul", "year": 1968, "genre": ["Soul", "Female Vocalists", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_032"}}
+{"title": "I Say a Little Prayer", "artist": "Aretha Franklin", "album": "Aretha Now", "year": 1968, "genre": ["Soul", "Female Vocalists", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_033"}}
+{"title": "Natural Woman (You Make Me Feel Like)", "artist": "Aretha Franklin", "album": "Lady Soul", "year": 1968, "genre": ["Soul", "Female Vocalists", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_034"}}
+{"title": "Respect", "artist": "Aretha Franklin", "album": "I Never Loved a Man the Way I Love You", "year": 1967, "genre": ["Soul", "Female Vocalists", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_035"}}
+{"title": "Think", "artist": "Aretha Franklin", "album": "Aretha Now", "year": 1968, "genre": ["Soul", "Female Vocalists", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_036"}}
+{"title": "7 Rings", "artist": "Ariana Grande", "album": "Thank U Next", "year": 2019, "genre": ["Trap", "Pop", "Rap"]}
+{"index": {"_index": "songs_semantic", "_id": "song_037"}}
+{"title": "Into You", "artist": "Ariana Grande", "album": "Dangerous Woman", "year": 2016, "genre": ["Pop", "Best Of 2016", "Dance-Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_038"}}
+{"title": "No Tears Left to Cry", "artist": "Ariana Grande", "album": "Sweetener", "year": 2018, "genre": ["Pop", "Dance", "Dance-Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_039"}}
+{"title": "Problem (feat. Iggy Azalea)", "artist": "Ariana Grande", "album": "My Everything", "year": 2014, "genre": ["Pop", "Dance-Pop", "Trap"]}
+{"index": {"_index": "songs_semantic", "_id": "song_040"}}
+{"title": "Thank U Next", "artist": "Ariana Grande", "album": "Thank U Next", "year": 2018, "genre": ["Pop", "Dance-Pop", "Trap"]}
+{"index": {"_index": "songs_semantic", "_id": "song_041"}}
+{"title": "Like a Stone", "artist": "Audioslave", "album": "Audioslave", "year": 2002, "genre": ["Alternative Rock", "Rock", "Grunge"]}
+{"index": {"_index": "songs_semantic", "_id": "song_042"}}
+{"title": "As Long as You Love Me", "artist": "Backstreet Boys", "album": "Backstreet Boys", "year": 1997, "genre": ["Pop", "90S", "Backstreet Boys"]}
+{"index": {"_index": "songs_semantic", "_id": "song_043"}}
+{"title": "Everybody (Backstreet's Back)", "artist": "Backstreet Boys", "album": "Backstreet's Back", "year": 1997, "genre": ["Pop", "90S", "Backstreet Boys"]}
+{"index": {"_index": "songs_semantic", "_id": "song_044"}}
+{"title": "I Want It That Way", "artist": "Backstreet Boys", "album": "Millennium", "year": 1999, "genre": ["Pop", "90S", "Backstreet Boys"]}
+{"index": {"_index": "songs_semantic", "_id": "song_045"}}
+{"title": "Stand By Me", "artist": "Ben E. King", "album": "Don't Play That Song!", "year": 1961, "genre": ["Soul", "Oldies", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_046"}}
+{"title": "Crazy in Love (feat. Jay-Z)", "artist": "Beyonc\u00e9", "album": "Dangerously in Love", "year": 2003, "genre": ["Rnb", "Pop", "Hip-Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_047"}}
+{"title": "Formation", "artist": "Beyonc\u00e9", "album": "Lemonade", "year": 2016, "genre": ["Rnb", "Trap", "Hip Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_048"}}
+{"title": "Halo", "artist": "Beyonc\u00e9", "album": "I Am... Sasha Fierce", "year": 2008, "genre": ["Pop", "Rnb", "Beyonce"]}
+{"index": {"_index": "songs_semantic", "_id": "song_049"}}
+{"title": "Lemonade", "artist": "Beyonc\u00e9", "album": "Lemonade", "year": 2016, "genre": ["Rnb", "Pop", "Beyonce"]}
+{"index": {"_index": "songs_semantic", "_id": "song_050"}}
+{"title": "Single Ladies (Put a Ring on It)", "artist": "Beyonc\u00e9", "album": "I Am... Sasha Fierce", "year": 2008, "genre": ["Pop", "Rnb", "Beyonce"]}
+{"index": {"_index": "songs_semantic", "_id": "song_051"}}
+{"title": "Bad Guy", "artist": "Billie Eilish", "album": "When We All Fall Asleep Where Do We Go?", "year": 2019, "genre": ["Electropop", "Dance-Pop", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_052"}}
+{"title": "Happier Than Ever", "artist": "Billie Eilish", "album": "Happier Than Ever", "year": 2021, "genre": ["Noise Pop", "Rock", "Pop Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_053"}}
+{"title": "Lovely", "artist": "Billie Eilish", "album": "13 Reasons Why", "year": 2018, "genre": ["Electropop", "Pop", "Dance-Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_054"}}
+{"title": "Ocean Eyes", "artist": "Billie Eilish", "album": "Don't Smile at Me", "year": 2017, "genre": ["Pop", "Indie", "Dream Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_055"}}
+{"title": "Therefore I Am", "artist": "Billie Eilish", "album": "Therefore I Am", "year": 2020, "genre": ["Alt-Pop", "Electropop", "Alternative Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_056"}}
+{"title": "Piano Man", "artist": "Billy Joel", "album": "Piano Man", "year": 1973, "genre": ["Classic Rock", "Piano", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_057"}}
+{"title": "Uptown Girl", "artist": "Billy Joel", "album": "An Innocent Man", "year": 1983, "genre": ["80S", "Pop", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_058"}}
+{"title": "Vienna", "artist": "Billy Joel", "album": "The Stranger", "year": 1977, "genre": ["Classic Rock", "Piano", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_059"}}
+{"title": "We Didn't Start the Fire", "artist": "Billy Joel", "album": "Storm Front", "year": 1989, "genre": ["80S", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_060"}}
+{"title": "Adam's Song", "artist": "Blink-182", "album": "Enema of the State", "year": 1999, "genre": ["Punk Rock", "Pop Punk", "Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_061"}}
+{"title": "All the Small Things", "artist": "Blink-182", "album": "Enema of the State", "year": 1999, "genre": ["Punk Rock", "Pop Punk", "Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_062"}}
+{"title": "Dammit", "artist": "Blink-182", "album": "Dude Ranch", "year": 1997, "genre": ["Punk Rock", "Pop Punk", "Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_063"}}
+{"title": "I Miss You", "artist": "Blink-182", "album": "Blink-182", "year": 2003, "genre": ["Punk Rock", "Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_064"}}
+{"title": "What's My Age Again?", "artist": "Blink-182", "album": "Enema of the State", "year": 1999, "genre": ["Punk Rock", "Pop Punk", "Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_065"}}
+{"title": "Blowin' in the Wind", "artist": "Bob Dylan", "album": "The Freewheelin' Bob Dylan", "year": 1963, "genre": ["Classic Rock", "Folk", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_066"}}
+{"title": "Hurricane", "artist": "Bob Dylan", "album": "Desire", "year": 1976, "genre": ["Classic Rock", "Folk", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_067"}}
+{"title": "Knockin' on Heaven's Door", "artist": "Bob Dylan", "album": "Pat Garrett & Billy the Kid", "year": 1973, "genre": ["Classic Rock", "Folk", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_068"}}
+{"title": "Like a Rolling Stone", "artist": "Bob Dylan", "album": "Highway 61 Revisited", "year": 1965, "genre": ["Folk", "Classic Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_069"}}
+{"title": "Mr. Tambourine Man", "artist": "Bob Dylan", "album": "Bringing It All Back Home", "year": 1965, "genre": ["Classic Rock", "Folk", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_070"}}
+{"title": "The Times They Are A-Changin'", "artist": "Bob Dylan", "album": "The Times They Are A-Changin'", "year": 1964, "genre": ["Classic Rock", "Folk", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_071"}}
+{"title": "Against the Wind", "artist": "Bob Seger", "album": "Against the Wind", "year": 1980, "genre": ["Classic Rock", "Bob Seger", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_072"}}
+{"title": "Night Moves", "artist": "Bob Seger", "album": "Night Moves", "year": 1976, "genre": ["Classic Rock", "Bob Seger", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_073"}}
+{"title": "Old Time Rock and Roll", "artist": "Bob Seger", "album": "Stranger in Town", "year": 1978, "genre": ["Classic Rock", "Bob Seger", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_074"}}
+{"title": "Always", "artist": "Bon Jovi", "album": "Cross Road", "year": 1994, "genre": ["Rock", "Classic Rock", "Ballad"]}
+{"index": {"_index": "songs_semantic", "_id": "song_075"}}
+{"title": "It's My Life", "artist": "Bon Jovi", "album": "Crush", "year": 2000, "genre": ["Rock", "Hard Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_076"}}
+{"title": "Livin' on a Prayer", "artist": "Bon Jovi", "album": "Slippery When Wet", "year": 1986, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_077"}}
+{"title": "Wanted Dead or Alive", "artist": "Bon Jovi", "album": "Slippery When Wet", "year": 1986, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_078"}}
+{"title": "You Give Love a Bad Name", "artist": "Bon Jovi", "album": "Slippery When Wet", "year": 1986, "genre": ["Rock", "80S", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_079"}}
+{"title": "Born in the U.S.A.", "artist": "Bruce Springsteen", "album": "Born in the U.S.A.", "year": 1984, "genre": ["Rock", "Classic Rock", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_080"}}
+{"title": "Born to Run", "artist": "Bruce Springsteen", "album": "Born to Run", "year": 1975, "genre": ["Rock", "Classic Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_081"}}
+{"title": "Dancing in the Dark", "artist": "Bruce Springsteen", "album": "Born in the U.S.A.", "year": 1984, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_082"}}
+{"title": "Hungry Heart", "artist": "Bruce Springsteen", "album": "The River", "year": 1980, "genre": ["Rock", "Classic Rock", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_083"}}
+{"title": "The River", "artist": "Bruce Springsteen", "album": "The River", "year": 1980, "genre": ["Rock", "Classic Rock", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_084"}}
+{"title": "Thunder Road", "artist": "Bruce Springsteen", "album": "Born to Run", "year": 1975, "genre": ["Rock", "Classic Rock", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_085"}}
+{"title": "24K Magic", "artist": "Bruno Mars", "album": "24K Magic", "year": 2016, "genre": ["Funk", "Pop", "Disco"]}
+{"index": {"_index": "songs_semantic", "_id": "song_086"}}
+{"title": "Grenade", "artist": "Bruno Mars", "album": "Doo-Wops & Hooligans", "year": 2010, "genre": ["Pop", "Rnb", "Bruno Mars"]}
+{"index": {"_index": "songs_semantic", "_id": "song_087"}}
+{"title": "Just the Way You Are", "artist": "Bruno Mars", "album": "Doo-Wops & Hooligans", "year": 2010, "genre": ["Pop", "Bruno Mars", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_088"}}
+{"title": "Locked Out of Heaven", "artist": "Bruno Mars", "album": "Unorthodox Jukebox", "year": 2012, "genre": ["Pop", "Rnb", "Bruno Mars"]}
+{"index": {"_index": "songs_semantic", "_id": "song_089"}}
+{"title": "Because You Loved Me", "artist": "Celine Dion", "album": "Falling into You", "year": 1996, "genre": ["Pop", "Female Vocalists", "Canadian"]}
+{"index": {"_index": "songs_semantic", "_id": "song_090"}}
+{"title": "My Heart Will Go On", "artist": "Celine Dion", "album": "Let's Talk About Love", "year": 1997, "genre": ["Pop", "Female Vocalists", "Canadian"]}
+{"index": {"_index": "songs_semantic", "_id": "song_091"}}
+{"title": "A Sky Full of Stars", "artist": "Coldplay", "album": "Ghost Stories", "year": 2014, "genre": ["Pop", "Alternative Rock", "Electronic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_092"}}
+{"title": "Clocks", "artist": "Coldplay", "album": "A Rush of Blood to the Head", "year": 2002, "genre": ["Rock", "Alternative", "Coldplay"]}
+{"index": {"_index": "songs_semantic", "_id": "song_093"}}
+{"title": "Fix You", "artist": "Coldplay", "album": "X&Y", "year": 2005, "genre": ["Alternative", "Rock", "Coldplay"]}
+{"index": {"_index": "songs_semantic", "_id": "song_094"}}
+{"title": "The Scientist", "artist": "Coldplay", "album": "A Rush of Blood to the Head", "year": 2002, "genre": ["Rock", "Alternative", "Coldplay"]}
+{"index": {"_index": "songs_semantic", "_id": "song_095"}}
+{"title": "Viva la Vida", "artist": "Coldplay", "album": "Viva la Vida", "year": 2008, "genre": ["Alternative", "Rock", "Coldplay"]}
+{"index": {"_index": "songs_semantic", "_id": "song_096"}}
+{"title": "Yellow", "artist": "Coldplay", "album": "Parachute", "year": 2000, "genre": ["Rock", "Alternative", "Coldplay"]}
+{"index": {"_index": "songs_semantic", "_id": "song_097"}}
+{"title": "Put Your Records On", "artist": "Corinne Bailey Rae", "album": "Corinne Bailey Rae", "year": 2006, "genre": ["Soul", "Female Vocalists", "Jazz"]}
+{"index": {"_index": "songs_semantic", "_id": "song_098"}}
+{"title": "Bad Moon Rising", "artist": "Creedence Clearwater Revival", "album": "Green River", "year": 1969, "genre": ["Classic Rock", "60S", "Southern Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_099"}}
+{"title": "Down on the Corner", "artist": "Creedence Clearwater Revival", "album": "Willy and the Poor Boys", "year": 1969, "genre": ["Classic Rock", "60S", "Southern Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_100"}}
+{"title": "Fortunate Son", "artist": "Creedence Clearwater Revival", "album": "Willy and the Poor Boys", "year": 1969, "genre": ["Classic Rock", "Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_101"}}
+{"title": "Proud Mary", "artist": "Creedence Clearwater Revival", "album": "Bayou Country", "year": 1969, "genre": ["Classic Rock", "60S", "Southern Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_102"}}
+{"title": "Changes", "artist": "David Bowie", "album": "Hunky Dory", "year": 1971, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_103"}}
+{"title": "Golden Years", "artist": "David Bowie", "album": "Station to Station", "year": 1975, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_104"}}
+{"title": "Heroes", "artist": "David Bowie", "album": "Heroes", "year": 1977, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_105"}}
+{"title": "Let's Dance", "artist": "David Bowie", "album": "Let's Dance", "year": 1983, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_106"}}
+{"title": "Life on Mars?", "artist": "David Bowie", "album": "Hunky Dory", "year": 1971, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_107"}}
+{"title": "Rebel Rebel", "artist": "David Bowie", "album": "Diamond Dogs", "year": 1974, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_108"}}
+{"title": "Space Oddity", "artist": "David Bowie", "album": "David Bowie", "year": 1969, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_109"}}
+{"title": "Ziggy Stardust", "artist": "David Bowie", "album": "The Rise and Fall of Ziggy Stardust", "year": 1972, "genre": ["Glam Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_110"}}
+{"title": "Love Bites", "artist": "Def Leppard", "album": "Hysteria", "year": 1987, "genre": ["Hard Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_111"}}
+{"title": "Photograph", "artist": "Def Leppard", "album": "Pyromania", "year": 1983, "genre": ["Hard Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_112"}}
+{"title": "Pour Some Sugar on Me", "artist": "Def Leppard", "album": "Hysteria", "year": 1987, "genre": ["Hard Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_113"}}
+{"title": "Rock of Ages", "artist": "Def Leppard", "album": "Pyromania", "year": 1983, "genre": ["Hard Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_114"}}
+{"title": "Enjoy the Silence", "artist": "Depeche Mode", "album": "Violator", "year": 1990, "genre": ["Electronic", "80S", "New Wave"]}
+{"index": {"_index": "songs_semantic", "_id": "song_115"}}
+{"title": "Just Can't Get Enough", "artist": "Depeche Mode", "album": "Speak & Spell", "year": 1981, "genre": ["80S", "New Wave", "Synthpop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_116"}}
+{"title": "Personal Jesus", "artist": "Depeche Mode", "album": "Violator", "year": 1989, "genre": ["80S", "Electronic", "New Wave"]}
+{"index": {"_index": "songs_semantic", "_id": "song_117"}}
+{"title": "Policy of Truth", "artist": "Depeche Mode", "album": "Violator", "year": 1990, "genre": ["New Wave", "Electronic", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_118"}}
+{"title": "God's Plan", "artist": "Drake", "album": "Scorpion", "year": 2018, "genre": ["2018", "Rap", "Hip-Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_119"}}
+{"title": "Hold On We're Going Home", "artist": "Drake", "album": "Nothing Was the Same", "year": 2013, "genre": ["Hip-Hop", "Rap", "2018"]}
+{"index": {"_index": "songs_semantic", "_id": "song_120"}}
+{"title": "Hotline Bling", "artist": "Drake", "album": "Views", "year": 2015, "genre": ["Hip-Hop", "Pop", "2015"]}
+{"index": {"_index": "songs_semantic", "_id": "song_121"}}
+{"title": "One Dance", "artist": "Drake", "album": "Views", "year": 2016, "genre": ["Kyla", "Drake", "Wizkid"]}
+{"index": {"_index": "songs_semantic", "_id": "song_122"}}
+{"title": "Started from the Bottom", "artist": "Drake", "album": "Nothing Was the Same", "year": 2013, "genre": ["Rap", "Hip Hop", "Hip-Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_123"}}
+{"title": "Desperado", "artist": "Eagles", "album": "Desperado", "year": 1973, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_124"}}
+{"title": "Hotel California", "artist": "Eagles", "album": "Hotel California", "year": 1977, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_125"}}
+{"title": "Life in the Fast Lane", "artist": "Eagles", "album": "Hotel California", "year": 1977, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_126"}}
+{"title": "Lyin' Eyes", "artist": "Eagles", "album": "One of These Nights", "year": 1975, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_127"}}
+{"title": "One of These Nights", "artist": "Eagles", "album": "One of These Nights", "year": 1975, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_128"}}
+{"title": "Take It Easy", "artist": "Eagles", "album": "Eagles", "year": 1972, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_129"}}
+{"title": "Bad Habits", "artist": "Ed Sheeran", "album": "=", "year": 2021, "genre": ["Pop", "2021", "Ed Sheeran"]}
+{"index": {"_index": "songs_semantic", "_id": "song_130"}}
+{"title": "Perfect", "artist": "Ed Sheeran", "album": "\u00f7", "year": 2017, "genre": ["Pop", "Ballad", "Love"]}
+{"index": {"_index": "songs_semantic", "_id": "song_131"}}
+{"title": "Photograph", "artist": "Ed Sheeran", "album": "X", "year": 2014, "genre": ["Pop", "Love At First Listen", "Emotional"]}
+{"index": {"_index": "songs_semantic", "_id": "song_132"}}
+{"title": "Shape of You", "artist": "Ed Sheeran", "album": "\u00f7", "year": 2017, "genre": ["Pop", "Dancehall", "2017"]}
+{"index": {"_index": "songs_semantic", "_id": "song_133"}}
+{"title": "Thinking Out Loud", "artist": "Ed Sheeran", "album": "X", "year": 2014, "genre": ["Soul", "Love", "Lovesong"]}
+{"index": {"_index": "songs_semantic", "_id": "song_134"}}
+{"title": "Bennie and the Jets", "artist": "Elton John", "album": "Goodbye Yellow Brick Road", "year": 1973, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_135"}}
+{"title": "Crocodile Rock", "artist": "Elton John", "album": "Don't Shoot Me I'm Only the Piano Player", "year": 1972, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_136"}}
+{"title": "Don't Let the Sun Go Down on Me", "artist": "Elton John", "album": "Caribou", "year": 1974, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_137"}}
+{"title": "Goodbye Yellow Brick Road", "artist": "Elton John", "album": "Goodbye Yellow Brick Road", "year": 1973, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_138"}}
+{"title": "Rocket Man", "artist": "Elton John", "album": "Honky Ch\u00e2teau", "year": 1972, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_139"}}
+{"title": "Saturday Night's Alright for Fighting", "artist": "Elton John", "album": "Goodbye Yellow Brick Road", "year": 1973, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_140"}}
+{"title": "Tiny Dancer", "artist": "Elton John", "album": "Madman Across the Water", "year": 1971, "genre": ["Classic Rock", "70S", "Piano"]}
+{"index": {"_index": "songs_semantic", "_id": "song_141"}}
+{"title": "Your Song", "artist": "Elton John", "album": "Elton John", "year": 1970, "genre": ["70S", "Pop", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_142"}}
+{"title": "Always on My Mind", "artist": "Elvis Presley", "album": "Separate Ways", "year": 1972, "genre": ["60S", "Oldies", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_143"}}
+{"title": "Blue Suede Shoes", "artist": "Elvis Presley", "album": "Elvis Presley", "year": 1956, "genre": ["60S", "Oldies", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_144"}}
+{"title": "Hound Dog", "artist": "Elvis Presley", "album": "Elvis Presley", "year": 1956, "genre": ["60S", "Oldies", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_145"}}
+{"title": "In the Ghetto", "artist": "Elvis Presley", "album": "From Elvis in Memphis", "year": 1969, "genre": ["60S", "Oldies", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_146"}}
+{"title": "Jailhouse Rock", "artist": "Elvis Presley", "album": "Elvis' Christmas Album", "year": 1957, "genre": ["60S", "Oldies", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_147"}}
+{"title": "Suspicious Minds", "artist": "Elvis Presley", "album": "From Elvis in Memphis", "year": 1969, "genre": ["60S", "Oldies", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_148"}}
+{"title": "Only Time", "artist": "Enya", "album": "A Day Without Rain", "year": 2000, "genre": ["New Age", "Celtic", "Ambient"]}
+{"index": {"_index": "songs_semantic", "_id": "song_149"}}
+{"title": "Orinoco Flow", "artist": "Enya", "album": "Watermark", "year": 1988, "genre": ["New Age", "Celtic", "Ambient"]}
+{"index": {"_index": "songs_semantic", "_id": "song_150"}}
+{"title": "Cocaine", "artist": "Eric Clapton", "album": "Slowhand", "year": 1977, "genre": ["Classic Rock", "Blues", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_151"}}
+{"title": "Crossroads", "artist": "Eric Clapton", "album": "Wheels of Fire", "year": 1968, "genre": ["Classic Rock", "Blues", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_152"}}
+{"title": "Layla", "artist": "Eric Clapton", "album": "Layla and Other Assorted Love Songs", "year": 1970, "genre": ["Classic Rock", "Blues", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_153"}}
+{"title": "Tears in Heaven", "artist": "Eric Clapton", "album": "Unplugged", "year": 1992, "genre": ["Classic Rock", "Blues", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_154"}}
+{"title": "Wonderful Tonight", "artist": "Eric Clapton", "album": "Slowhand", "year": 1977, "genre": ["Classic Rock", "Blues", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_155"}}
+{"title": "Dreams", "artist": "Fleetwood Mac", "album": "Rumours", "year": 1977, "genre": ["Classic Rock", "70S", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_156"}}
+{"title": "Go Your Own Way", "artist": "Fleetwood Mac", "album": "Rumours", "year": 1977, "genre": ["Classic Rock", "70S", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_157"}}
+{"title": "Gold Dust Woman", "artist": "Fleetwood Mac", "album": "Rumours", "year": 1977, "genre": ["Classic Rock", "70S", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_158"}}
+{"title": "Landslide", "artist": "Fleetwood Mac", "album": "Fleetwood Mac", "year": 1975, "genre": ["Classic Rock", "70S", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_159"}}
+{"title": "Sara", "artist": "Fleetwood Mac", "album": "Tusk", "year": 1979, "genre": ["Classic Rock", "70S", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_160"}}
+{"title": "The Chain", "artist": "Fleetwood Mac", "album": "Rumours", "year": 1977, "genre": ["Classic Rock", "70S", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_161"}}
+{"title": "Dog Days Are Over", "artist": "Florence + the Machine", "album": "Lungs", "year": 2008, "genre": ["Indie", "Female Vocalists", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_162"}}
+{"title": "Shake It Out", "artist": "Florence + the Machine", "album": "Ceremonials", "year": 2011, "genre": ["Indie", "Female Vocalists", "Indie Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_163"}}
+{"title": "You've Got the Love", "artist": "Florence + the Machine", "album": "Lungs", "year": 2009, "genre": ["Indie", "Female Vocalists", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_164"}}
+{"title": "All My Life", "artist": "Foo Fighters", "album": "One by One", "year": 2002, "genre": ["Rock", "Alternative Rock", "Grunge"]}
+{"index": {"_index": "songs_semantic", "_id": "song_165"}}
+{"title": "Best of You", "artist": "Foo Fighters", "album": "In Your Honor", "year": 2005, "genre": ["Rock", "Alternative Rock", "Foo Fighters"]}
+{"index": {"_index": "songs_semantic", "_id": "song_166"}}
+{"title": "Everlong", "artist": "Foo Fighters", "album": "The Colour and the Shape", "year": 1997, "genre": ["Rock", "Alternative Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_167"}}
+{"title": "Learn to Fly", "artist": "Foo Fighters", "album": "There Is Nothing Left to Lose", "year": 1999, "genre": ["Rock", "Alternative Rock", "Grunge"]}
+{"index": {"_index": "songs_semantic", "_id": "song_168"}}
+{"title": "The Pretender", "artist": "Foo Fighters", "album": "Echoes Silence Patience & Grace", "year": 2007, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_169"}}
+{"title": "Times Like These", "artist": "Foo Fighters", "album": "One by One", "year": 2002, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_170"}}
+{"title": "Fly Me to the Moon", "artist": "Frank Sinatra", "album": "It Might as Well Be Swing", "year": 1964, "genre": ["Jazz", "Oldies", "Frank Sinatra"]}
+{"index": {"_index": "songs_semantic", "_id": "song_171"}}
+{"title": "My Way", "artist": "Frank Sinatra", "album": "My Way", "year": 1969, "genre": ["Jazz", "Oldies", "Frank Sinatra"]}
+{"index": {"_index": "songs_semantic", "_id": "song_172"}}
+{"title": "New York New York", "artist": "Frank Sinatra", "album": "Trilogy: Past Present Future", "year": 1980, "genre": ["Jazz", "Oldies", "Frank Sinatra"]}
+{"index": {"_index": "songs_semantic", "_id": "song_173"}}
+{"title": "Summer Wind", "artist": "Frank Sinatra", "album": "Strangers in the Night", "year": 1966, "genre": ["Jazz", "Oldies", "Frank Sinatra"]}
+{"index": {"_index": "songs_semantic", "_id": "song_174"}}
+{"title": "The Lady Is a Tramp", "artist": "Frank Sinatra", "album": "A Swingin' Affair!", "year": 1957, "genre": ["Jazz", "Oldies", "Frank Sinatra"]}
+{"index": {"_index": "songs_semantic", "_id": "song_175"}}
+{"title": "21 Guns", "artist": "Green Day", "album": "21st Century Breakdown", "year": 2009, "genre": ["Punk Rock", "Rock", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_176"}}
+{"title": "American Idiot", "artist": "Green Day", "album": "American Idiot", "year": 2004, "genre": ["Punk Rock", "Rock", "Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_177"}}
+{"title": "Basket Case", "artist": "Green Day", "album": "Dookie", "year": 1994, "genre": ["Punk Rock", "Punk", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_178"}}
+{"title": "Boulevard of Broken Dreams", "artist": "Green Day", "album": "American Idiot", "year": 2004, "genre": ["Rock", "Punk Rock", "Green Day"]}
+{"index": {"_index": "songs_semantic", "_id": "song_179"}}
+{"title": "Good Riddance (Time of Your Life)", "artist": "Green Day", "album": "Nimrod", "year": 1997, "genre": ["Acoustic", "Rock", "Punk Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_180"}}
+{"title": "Wake Me Up When September Ends", "artist": "Green Day", "album": "American Idiot", "year": 2004, "genre": ["Rock", "Punk Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_181"}}
+{"title": "Mr. Brownstone", "artist": "Guns N' Roses", "album": "Appetite for Destruction", "year": 1987, "genre": ["Rock", "Hard Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_182"}}
+{"title": "November Rain", "artist": "Guns N' Roses", "album": "Use Your Illusion I", "year": 1991, "genre": ["Rock", "Hard Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_183"}}
+{"title": "Paradise City", "artist": "Guns N' Roses", "album": "Appetite for Destruction", "year": 1987, "genre": ["Hard Rock", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_184"}}
+{"title": "Patience", "artist": "Guns N' Roses", "album": "G N' R Lies", "year": 1988, "genre": ["Rock", "Hard Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_185"}}
+{"title": "Sweet Child O' Mine", "artist": "Guns N' Roses", "album": "Appetite for Destruction", "year": 1987, "genre": ["Rock", "Hard Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_186"}}
+{"title": "Welcome to the Jungle", "artist": "Guns N' Roses", "album": "Appetite for Destruction", "year": 1987, "genre": ["Hard Rock", "Rock", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_187"}}
+{"title": "Adore You", "artist": "Harry Styles", "album": "Fine Line", "year": 2019, "genre": ["Pop", "2010S", "Pop Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_188"}}
+{"title": "As It Was", "artist": "Harry Styles", "album": "Harry's House", "year": 2022, "genre": ["Pop", "Rock And Roll Over", "Wsum 91.7 Fm Madison"]}
+{"index": {"_index": "songs_semantic", "_id": "song_189"}}
+{"title": "Golden", "artist": "Harry Styles", "album": "Fine Line", "year": 2019, "genre": ["Indie Pop", "Soft Rock", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_190"}}
+{"title": "Watermelon Sugar", "artist": "Harry Styles", "album": "Fine Line", "year": 2019, "genre": ["Pop", "Rock", "2019"]}
+{"index": {"_index": "songs_semantic", "_id": "song_191"}}
+{"title": "I Got You (I Feel Good)", "artist": "James Brown", "album": "Papa's Got a Brand New Bag", "year": 1965, "genre": ["Funk", "Soul", "Rhythm And Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_192"}}
+{"title": "Living in America", "artist": "James Brown", "album": "Rocky IV", "year": 1985, "genre": ["Funk", "Soul", "Rhythm And Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_193"}}
+{"title": "Papa's Got a Brand New Bag", "artist": "James Brown", "album": "Papa's Got a Brand New Bag", "year": 1965, "genre": ["Funk", "Soul", "Rhythm And Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_194"}}
+{"title": "Super Bad", "artist": "James Brown", "album": "Super Bad", "year": 1970, "genre": ["Funk", "Soul", "Rhythm And Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_195"}}
+{"title": "Glory (feat. Blue Ivy Carter)", "artist": "Jay-Z", "album": "Glory (Single)", "year": 2012, "genre": ["Hip-Hop", "Rap", "Hip Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_196"}}
+{"title": "I Made It", "artist": "Jay-Z", "album": "Kingdom Come", "year": 2006, "genre": ["Hip-Hop", "Rap", "Hip Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_197"}}
+{"title": "Always Be My Sunshine (feat. Babyface & Foxy Brown)", "artist": "Jay-Z", "album": "My Lifetime, Vol.1", "year": 1997, "genre": ["Hip-Hop", "Rap", "Hip Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_198"}}
+{"title": "Young Forever (feat. Mr. Hudson)", "artist": "Jay-Z", "album": "The Blueprint 3", "year": 2009, "genre": ["Hip-Hop", "Rap", "Hip Hop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_199"}}
+{"title": "All Along the Watchtower", "artist": "Jimi Hendrix", "album": "Electric Ladyland", "year": 1968, "genre": ["Classic Rock", "Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_200"}}
+{"title": "Foxy Lady", "artist": "Jimi Hendrix", "album": "Are You Experienced", "year": 1967, "genre": ["Classic Rock", "Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_201"}}
+{"title": "Little Wing", "artist": "Jimi Hendrix", "album": "Axis: Bold as Love", "year": 1967, "genre": ["Classic Rock", "Rock", "Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_202"}}
+{"title": "Purple Haze", "artist": "Jimi Hendrix", "album": "Are You Experienced", "year": 1967, "genre": ["Classic Rock", "Rock", "Psychedelic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_203"}}
+{"title": "Voodoo Child (Slight Return)", "artist": "Jimi Hendrix", "album": "Electric Ladyland", "year": 1968, "genre": ["Classic Rock", "Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_204"}}
+{"title": "Annie's Song", "artist": "John Denver", "album": "Back Home Again", "year": 1974, "genre": ["Country", "Folk", "John Denver"]}
+{"index": {"_index": "songs_semantic", "_id": "song_205"}}
+{"title": "Rocky Mountain High", "artist": "John Denver", "album": "Rocky Mountain High", "year": 1972, "genre": ["Country", "Folk", "John Denver"]}
+{"index": {"_index": "songs_semantic", "_id": "song_206"}}
+{"title": "Take Me Home Country Roads", "artist": "John Denver", "album": "Poems Prayers & Promises", "year": 1971, "genre": ["Country", "Folk", "John Denver"]}
+{"index": {"_index": "songs_semantic", "_id": "song_207"}}
+{"title": "Hurts So Good", "artist": "John Mellencamp", "album": "American Fool", "year": 1982, "genre": ["Rock", "Classic Rock", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_208"}}
+{"title": "Jack and Diane", "artist": "John Mellencamp", "album": "American Fool", "year": 1982, "genre": ["Rock", "Classic Rock", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_209"}}
+{"title": "Pink Houses", "artist": "John Mellencamp", "album": "Uh-Huh", "year": 1983, "genre": ["Rock", "Classic Rock", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_210"}}
+{"title": "Folsom Prison Blues", "artist": "Johnny Cash", "album": "With His Hot and Blue Guitar", "year": 1955, "genre": ["Country", "Acoustic", "Cover"]}
+{"index": {"_index": "songs_semantic", "_id": "song_211"}}
+{"title": "Hurt", "artist": "Johnny Cash", "album": "American IV: The Man Comes Around", "year": 2002, "genre": ["Country", "Acoustic", "Cover"]}
+{"index": {"_index": "songs_semantic", "_id": "song_212"}}
+{"title": "Man in Black", "artist": "Johnny Cash", "album": "Man in Black", "year": 1971, "genre": ["Country", "Acoustic", "Cover"]}
+{"index": {"_index": "songs_semantic", "_id": "song_213"}}
+{"title": "Ring of Fire", "artist": "Johnny Cash", "album": "Ring of Fire: The Best of Johnny Cash", "year": 1963, "genre": ["Country", "60S", "Johnny Cash"]}
+{"index": {"_index": "songs_semantic", "_id": "song_214"}}
+{"title": "Walk the Line", "artist": "Johnny Cash", "album": "With His Hot and Blue Guitar", "year": 1956, "genre": ["Country", "Acoustic", "Cover"]}
+{"index": {"_index": "songs_semantic", "_id": "song_215"}}
+{"title": "Any Way You Want It", "artist": "Journey", "album": "Departure", "year": 1980, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_216"}}
+{"title": "Don't Stop Believin'", "artist": "Journey", "album": "Escape", "year": 1981, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_217"}}
+{"title": "Faithfully", "artist": "Journey", "album": "Frontiers", "year": 1983, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_218"}}
+{"title": "Baby (ft. Ludacris)", "artist": "Justin Bieber", "album": "My World 2.0", "year": 2010, "genre": ["Pop", "Justin Bieber", "Love At First Listen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_219"}}
+{"title": "Love Yourself", "artist": "Justin Bieber", "album": "Purpose", "year": 2015, "genre": ["Pop", "Justin Bieber", "Love At First Listen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_220"}}
+{"title": "Peaches (ft. Daniel Caesar & Giveon)", "artist": "Justin Bieber", "album": "Justice", "year": 2021, "genre": ["Pop", "Justin Bieber", "Love At First Listen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_221"}}
+{"title": "Sorry", "artist": "Justin Bieber", "album": "Purpose", "year": 2015, "genre": ["Pop", "Dancehall", "2015"]}
+{"index": {"_index": "songs_semantic", "_id": "song_222"}}
+{"title": "Cry Me a River", "artist": "Justin Timberlake", "album": "Justified", "year": 2002, "genre": ["Pop", "Rnb", "Justin Timberlake"]}
+{"index": {"_index": "songs_semantic", "_id": "song_223"}}
+{"title": "Mirrors", "artist": "Justin Timberlake", "album": "The 20/20 Experience", "year": 2013, "genre": ["Pop", "Epic", "Best Of 2013"]}
+{"index": {"_index": "songs_semantic", "_id": "song_224"}}
+{"title": "Rock Your Body", "artist": "Justin Timberlake", "album": "Justified", "year": 2003, "genre": ["Pop", "Dance", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_225"}}
+{"title": "SexyBack", "artist": "Justin Timberlake", "album": "FutureSex/LoveSounds", "year": 2006, "genre": ["Pop", "Rnb", "Justin Timberlake"]}
+{"index": {"_index": "songs_semantic", "_id": "song_226"}}
+{"title": "What Goes Around...Comes Around", "artist": "Justin Timberlake", "album": "FutureSex/LoveSounds", "year": 2007, "genre": ["Pop", "Rnb", "Justin Timberlake"]}
+{"index": {"_index": "songs_semantic", "_id": "song_227"}}
+{"title": "Walking on Sunshine", "artist": "Katrina and the Waves", "album": "Walking on Sunshine", "year": 1985, "genre": ["Pop", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_228"}}
+{"title": "California Gurls", "artist": "Katy Perry", "album": "Teenage Dream", "year": 2010, "genre": ["Pop", "Katy Perry", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_229"}}
+{"title": "Dark Horse", "artist": "Katy Perry", "album": "Prism", "year": 2013, "genre": ["Pop", "Katy Perry", "Trap"]}
+{"index": {"_index": "songs_semantic", "_id": "song_230"}}
+{"title": "Firework", "artist": "Katy Perry", "album": "Teenage Dream", "year": 2010, "genre": ["Pop", "Katy Perry", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_231"}}
+{"title": "Roar", "artist": "Katy Perry", "album": "Prism", "year": 2013, "genre": ["Pop", "Katy Perry", "2013"]}
+{"index": {"_index": "songs_semantic", "_id": "song_232"}}
+{"title": "Teenage Dream", "artist": "Katy Perry", "album": "Teenage Dream", "year": 2010, "genre": ["Pop", "Katy Perry", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_233"}}
+{"title": "Breakaway", "artist": "Kelly Clarkson", "album": "Breakaway", "year": 2004, "genre": ["Pop", "Kelly Clarkson", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_234"}}
+{"title": "Since U Been Gone", "artist": "Kelly Clarkson", "album": "Breakaway", "year": 2004, "genre": ["Pop", "Female Vocalists", "Kelly Clarkson"]}
+{"index": {"_index": "songs_semantic", "_id": "song_235"}}
+{"title": "Stronger (What Doesn't Kill You)", "artist": "Kelly Clarkson", "album": "Stronger", "year": 2011, "genre": ["Pop", "Female Vocalists", "Pop Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_236"}}
+{"title": "Bad Romance", "artist": "Lady Gaga", "album": "The Fame Monster", "year": 2009, "genre": ["Pop", "Dance", "Lady Gaga"]}
+{"index": {"_index": "songs_semantic", "_id": "song_237"}}
+{"title": "Born This Way", "artist": "Lady Gaga", "album": "Born This Way", "year": 2011, "genre": ["Pop", "Dance", "Lady Gaga"]}
+{"index": {"_index": "songs_semantic", "_id": "song_238"}}
+{"title": "Just Dance", "artist": "Lady Gaga", "album": "The Fame", "year": 2008, "genre": ["Dance", "Pop", "Lady Gaga"]}
+{"index": {"_index": "songs_semantic", "_id": "song_239"}}
+{"title": "Poker Face", "artist": "Lady Gaga", "album": "The Fame", "year": 2008, "genre": ["Pop", "Dance", "Lady Gaga"]}
+{"index": {"_index": "songs_semantic", "_id": "song_240"}}
+{"title": "Shallow", "artist": "Lady Gaga", "album": "A Star Is Born", "year": 2018, "genre": ["Pop", "Soundtrack", "Country"]}
+{"index": {"_index": "songs_semantic", "_id": "song_241"}}
+{"title": "National Anthem", "artist": "Lana Del Rey", "album": "Born to Die", "year": 2012, "genre": ["Indie Pop", "Pop", "Indie"]}
+{"index": {"_index": "songs_semantic", "_id": "song_242"}}
+{"title": "Summertime Sadness", "artist": "Lana Del Rey", "album": "Born to Die", "year": 2012, "genre": ["Indie", "Pop", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_243"}}
+{"title": "Video Games", "artist": "Lana Del Rey", "album": "Born to Die", "year": 2011, "genre": ["Female Vocalists", "Pop", "Indie"]}
+{"index": {"_index": "songs_semantic", "_id": "song_244"}}
+{"title": "Young and Beautiful", "artist": "Lana Del Rey", "album": "The Great Gatsby", "year": 2013, "genre": ["Cult", "Indie", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_245"}}
+{"title": "Black Dog", "artist": "Led Zeppelin", "album": "Led Zeppelin IV", "year": 1971, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_246"}}
+{"title": "Immigrant Song", "artist": "Led Zeppelin", "album": "Led Zeppelin III", "year": 1970, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_247"}}
+{"title": "Kashmir", "artist": "Led Zeppelin", "album": "Physical Graffiti", "year": 1975, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_248"}}
+{"title": "Rock and Roll", "artist": "Led Zeppelin", "album": "Led Zeppelin IV", "year": 1971, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_249"}}
+{"title": "Stairway to Heaven", "artist": "Led Zeppelin", "album": "Led Zeppelin IV", "year": 1971, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_250"}}
+{"title": "The Ocean", "artist": "Led Zeppelin", "album": "Houses of the Holy", "year": 1973, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_251"}}
+{"title": "When the Levee Breaks", "artist": "Led Zeppelin", "album": "Led Zeppelin IV", "year": 1971, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_252"}}
+{"title": "Whole Lotta Love", "artist": "Led Zeppelin", "album": "Led Zeppelin II", "year": 1969, "genre": ["Classic Rock", "Hard Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_253"}}
+{"title": "Breaking the Habit", "artist": "Linkin Park", "album": "Meteora", "year": 2004, "genre": ["Rock", "Alternative Rock", "Nu Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_254"}}
+{"title": "Crawling", "artist": "Linkin Park", "album": "Hybrid Theory", "year": 2000, "genre": ["Nu Metal", "Rock", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_255"}}
+{"title": "Faint", "artist": "Linkin Park", "album": "Meteora", "year": 2003, "genre": ["Nu Metal", "Rock", "Linkin Park"]}
+{"index": {"_index": "songs_semantic", "_id": "song_256"}}
+{"title": "In the End", "artist": "Linkin Park", "album": "Hybrid Theory", "year": 2000, "genre": ["Rock", "Nu Metal", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_257"}}
+{"title": "Numb", "artist": "Linkin Park", "album": "Meteora", "year": 2003, "genre": ["Rock", "Nu Metal", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_258"}}
+{"title": "What I've Done", "artist": "Linkin Park", "album": "Minutes to Midnight", "year": 2007, "genre": ["Rock", "Alternative Rock", "Linkin Park"]}
+{"index": {"_index": "songs_semantic", "_id": "song_259"}}
+{"title": "Good as Hell", "artist": "Lizzo", "album": "Coconut Oil", "year": 2016, "genre": ["Pop", "Hip-Hop", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_260"}}
+{"title": "Juice", "artist": "Lizzo", "album": "Cuz I Love You", "year": 2019, "genre": ["Pop", "Hip-Hop", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_261"}}
+{"title": "Truth Hurts", "artist": "Lizzo", "album": "Cuz I Love You", "year": 2017, "genre": ["Pop", "Hip-Hop", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_262"}}
+{"title": "Green Light", "artist": "Lorde", "album": "Melodrama", "year": 2017, "genre": ["Pop", "Electropop", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_263"}}
+{"title": "Royals", "artist": "Lorde", "album": "Pure Heroine", "year": 2013, "genre": ["Pop", "Indie", "Electronic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_264"}}
+{"title": "Team", "artist": "Lorde", "album": "Pure Heroine", "year": 2013, "genre": ["Pop", "Indie Pop", "Synthpop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_265"}}
+{"title": "Free Bird", "artist": "Lynyrd Skynyrd", "album": "Pronounced 'L\u0115h-'n\u00e9rd 'Skin-'n\u00e9rd", "year": 1973, "genre": ["Classic Rock", "Southern Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_266"}}
+{"title": "Simple Man", "artist": "Lynyrd Skynyrd", "album": "Pronounced 'L\u0115h-'n\u00e9rd 'Skin-'n\u00e9rd", "year": 1973, "genre": ["Classic Rock", "Southern Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_267"}}
+{"title": "Sweet Home Alabama", "artist": "Lynyrd Skynyrd", "album": "Second Helping", "year": 1974, "genre": ["Classic Rock", "Southern Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_268"}}
+{"title": "All I Want for Christmas Is You", "artist": "Mariah Carey", "album": "Merry Christmas", "year": 1994, "genre": ["Pop", "Rnb", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_269"}}
+{"title": "Always Be My Baby", "artist": "Mariah Carey", "album": "Daydream", "year": 1995, "genre": ["Pop", "Rnb", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_270"}}
+{"title": "Fantasy", "artist": "Mariah Carey", "album": "Daydream", "year": 1995, "genre": ["Pop", "90S", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_271"}}
+{"title": "Hero", "artist": "Mariah Carey", "album": "Music Box", "year": 1993, "genre": ["Pop", "Rnb", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_272"}}
+{"title": "We Belong Together", "artist": "Mariah Carey", "album": "The Emancipation of Mimi", "year": 2005, "genre": ["Mariah Carey", "Rnb", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_273"}}
+{"title": "Uptown Funk (ft. Bruno Mars)", "artist": "Mark Ronson", "album": "Uptown Special", "year": 2015, "genre": ["Funk", "British", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_274"}}
+{"title": "Valerie (featuring Amy Winehouse)", "artist": "Mark Ronson", "album": "Back to Black", "year": 2006, "genre": ["Funk", "British", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_275"}}
+{"title": "Enter Sandman", "artist": "Metallica", "album": "Metallica", "year": 1991, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_276"}}
+{"title": "Fade to Black", "artist": "Metallica", "album": "Ride the Lightning", "year": 1984, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_277"}}
+{"title": "For Whom the Bell Tolls", "artist": "Metallica", "album": "Ride the Lightning", "year": 1984, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_278"}}
+{"title": "Master of Puppets", "artist": "Metallica", "album": "Master of Puppets", "year": 1986, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_279"}}
+{"title": "Nothing Else Matters", "artist": "Metallica", "album": "Metallica", "year": 1991, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_280"}}
+{"title": "One", "artist": "Metallica", "album": "...And Justice for All", "year": 1988, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_281"}}
+{"title": "Seek and Destroy", "artist": "Metallica", "album": "Kill 'Em All", "year": 1983, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_282"}}
+{"title": "The Unforgiven", "artist": "Metallica", "album": "Metallica", "year": 1991, "genre": ["Thrash Metal", "Metal", "Heavy Metal"]}
+{"index": {"_index": "songs_semantic", "_id": "song_283"}}
+{"title": "Everything", "artist": "Michael Bubl\u00e9", "album": "Call Me Irresponsible", "year": 2007, "genre": ["Jazz", "Swing", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_284"}}
+{"title": "Haven't Met You Yet", "artist": "Michael Bubl\u00e9", "album": "Crazy Love", "year": 2009, "genre": ["Jazz", "Swing", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_285"}}
+{"title": "Home", "artist": "Michael Bubl\u00e9", "album": "It's Time", "year": 2005, "genre": ["Jazz", "Swing", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_286"}}
+{"title": "Beat It", "artist": "Michael Jackson", "album": "Thriller", "year": 1982, "genre": ["Pop", "80S", "Michael Jackson"]}
+{"index": {"_index": "songs_semantic", "_id": "song_287"}}
+{"title": "Billie Jean", "artist": "Michael Jackson", "album": "Thriller", "year": 1982, "genre": ["Pop", "80S", "Michael Jackson"]}
+{"index": {"_index": "songs_semantic", "_id": "song_288"}}
+{"title": "Black or White", "artist": "Michael Jackson", "album": "Dangerous", "year": 1991, "genre": ["Pop", "Michael Jackson", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_289"}}
+{"title": "Don't Stop 'Til You Get Enough", "artist": "Michael Jackson", "album": "Off the Wall", "year": 1979, "genre": ["Pop", "Disco", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_290"}}
+{"title": "Man in the Mirror", "artist": "Michael Jackson", "album": "Bad", "year": 1987, "genre": ["Pop", "80S", "Michael Jackson"]}
+{"index": {"_index": "songs_semantic", "_id": "song_291"}}
+{"title": "Rock with You", "artist": "Michael Jackson", "album": "Off the Wall", "year": 1979, "genre": ["Pop", "Michael Jackson", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_292"}}
+{"title": "Smooth Criminal", "artist": "Michael Jackson", "album": "Bad", "year": 1987, "genre": ["Pop", "Michael Jackson", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_293"}}
+{"title": "Thriller", "artist": "Michael Jackson", "album": "Thriller", "year": 1982, "genre": ["Pop", "80S", "Michael Jackson"]}
+{"index": {"_index": "songs_semantic", "_id": "song_294"}}
+{"title": "Knights of Cydonia", "artist": "Muse", "album": "Black Holes and Revelations", "year": 2006, "genre": ["Alternative Rock", "Rock", "Epic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_295"}}
+{"title": "Madness", "artist": "Muse", "album": "The 2nd Law", "year": 2012, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_296"}}
+{"title": "Supermassive Black Hole", "artist": "Muse", "album": "Black Holes and Revelations", "year": 2006, "genre": ["Alternative Rock", "Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_297"}}
+{"title": "Uprising", "artist": "Muse", "album": "The Resistance", "year": 2009, "genre": ["Alternative Rock", "Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_298"}}
+{"title": "Pocketful of Sunshine", "artist": "Natasha Bedingfield", "album": "Pocketful of Sunshine", "year": 2008, "genre": ["Pop", "Female Vocalists", "Natasha Bedingfield"]}
+{"index": {"_index": "songs_semantic", "_id": "song_299"}}
+{"title": "Unwritten", "artist": "Natasha Bedingfield", "album": "Unwritten", "year": 2004, "genre": ["Pop", "Female Vocalists", "Natasha Bedingfield"]}
+{"index": {"_index": "songs_semantic", "_id": "song_300"}}
+{"title": "Cracklin' Rosie", "artist": "Neil Diamond", "album": "Tap Root Manuscript", "year": 1970, "genre": ["70S", "Oldies", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_301"}}
+{"title": "Sweet Caroline", "artist": "Neil Diamond", "album": "Brother Love's Travelling Salvation Show", "year": 1969, "genre": ["70S", "Oldies", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_302"}}
+{"title": "Bizarre Love Triangle", "artist": "New Order", "album": "Brotherhood", "year": 1986, "genre": ["80S", "New Wave", "Electronic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_303"}}
+{"title": "Blue Monday", "artist": "New Order", "album": "Power Corruption & Lies", "year": 1983, "genre": ["80S", "New Wave", "Electronic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_304"}}
+{"title": "True Faith", "artist": "New Order", "album": "Substance", "year": 1987, "genre": ["80S", "New Wave", "Electronic"]}
+{"index": {"_index": "songs_semantic", "_id": "song_305"}}
+{"title": "Far Away", "artist": "Nickelback", "album": "All the Right Reasons", "year": 2005, "genre": ["Rock", "Alternative Rock", "Nickelback"]}
+{"index": {"_index": "songs_semantic", "_id": "song_306"}}
+{"title": "How You Remind Me", "artist": "Nickelback", "album": "Silver Side Up", "year": 2001, "genre": ["Rock", "Alternative Rock", "Nickelback"]}
+{"index": {"_index": "songs_semantic", "_id": "song_307"}}
+{"title": "Photograph", "artist": "Nickelback", "album": "The Long Road", "year": 2003, "genre": ["Rock", "Alternative Rock", "Nickelback"]}
+{"index": {"_index": "songs_semantic", "_id": "song_308"}}
+{"title": "Rockstar", "artist": "Nickelback", "album": "All the Right Reasons", "year": 2005, "genre": ["Rock", "Alternative Rock", "Nickelback"]}
+{"index": {"_index": "songs_semantic", "_id": "song_309"}}
+{"title": "Someday", "artist": "Nickelback", "album": "The Long Road", "year": 2003, "genre": ["Rock", "Alternative Rock", "Nickelback"]}
+{"index": {"_index": "songs_semantic", "_id": "song_310"}}
+{"title": "About a Girl", "artist": "Nirvana", "album": "Bleach", "year": 1989, "genre": ["Grunge", "Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_311"}}
+{"title": "All Apologies", "artist": "Nirvana", "album": "In Utero", "year": 1993, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_312"}}
+{"title": "Come as You Are", "artist": "Nirvana", "album": "Nevermind", "year": 1991, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_313"}}
+{"title": "Heart-Shaped Box", "artist": "Nirvana", "album": "In Utero", "year": 1993, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_314"}}
+{"title": "Lithium", "artist": "Nirvana", "album": "Nevermind", "year": 1991, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_315"}}
+{"title": "Smells Like Teen Spirit", "artist": "Nirvana", "album": "Nevermind", "year": 1991, "genre": ["Grunge", "Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_316"}}
+{"title": "Come Away with Me", "artist": "Norah Jones", "album": "Come Away with Me", "year": 2002, "genre": ["Jazz", "Female Vocalists", "Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_317"}}
+{"title": "Don't Know Why", "artist": "Norah Jones", "album": "Come Away with Me", "year": 2002, "genre": ["Jazz", "Female Vocalists", "Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_318"}}
+{"title": "Sunrise", "artist": "Norah Jones", "album": "Feels Like Home", "year": 2004, "genre": ["Jazz", "Female Vocalists", "Blues"]}
+{"index": {"_index": "songs_semantic", "_id": "song_319"}}
+{"title": "brutal", "artist": "Olivia Rodrigo", "album": "SOUR", "year": 2021, "genre": ["Rock", "Pop Punk", "Pop Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_320"}}
+{"title": "deja vu", "artist": "Olivia Rodrigo", "album": "SOUR", "year": 2021, "genre": ["Pop", "Pop Rock", "Psychedelic Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_321"}}
+{"title": "drivers license", "artist": "Olivia Rodrigo", "album": "SOUR", "year": 2021, "genre": ["Batch-Test", "Pop", "Sad"]}
+{"index": {"_index": "songs_semantic", "_id": "song_322"}}
+{"title": "good 4 u", "artist": "Olivia Rodrigo", "album": "SOUR", "year": 2021, "genre": ["Pop Rock", "Rock", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_323"}}
+{"title": "Just Give Me a Reason (feat. Nate Ruess)", "artist": "P!nk", "album": "The Truth About Love", "year": 2012, "genre": ["Pop", "P!Nk", "2013"]}
+{"index": {"_index": "songs_semantic", "_id": "song_324"}}
+{"title": "Raise Your Glass", "artist": "P!nk", "album": "Greatest Hits... So Far!!!", "year": 2010, "genre": ["Pop", "Pop Rock", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_325"}}
+{"title": "So What", "artist": "P!nk", "album": "Funhouse", "year": 2008, "genre": ["Pop", "Pop Rock", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_326"}}
+{"title": "Try", "artist": "P!nk", "album": "The Truth About Love", "year": 2012, "genre": ["Pop", "Pop Rock", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_327"}}
+{"title": "Alive", "artist": "Pearl Jam", "album": "Ten", "year": 1991, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_328"}}
+{"title": "Better Man", "artist": "Pearl Jam", "album": "Vitalogy", "year": 1994, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_329"}}
+{"title": "Black", "artist": "Pearl Jam", "album": "Ten", "year": 1991, "genre": ["Grunge", "90S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_330"}}
+{"title": "Even Flow", "artist": "Pearl Jam", "album": "Ten", "year": 1991, "genre": ["Grunge", "Rock", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_331"}}
+{"title": "Jeremy", "artist": "Pearl Jam", "album": "Ten", "year": 1991, "genre": ["Grunge", "90S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_332"}}
+{"title": "Another Brick in the Wall Part 2", "artist": "Pink Floyd", "album": "The Wall", "year": 1979, "genre": ["Progressive Rock", "Psychedelic Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_333"}}
+{"title": "Brain Damage", "artist": "Pink Floyd", "album": "The Dark Side of the Moon", "year": 1973, "genre": ["Progressive Rock", "Psychedelic Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_334"}}
+{"title": "Comfortably Numb", "artist": "Pink Floyd", "album": "The Wall", "year": 1979, "genre": ["Progressive Rock", "Classic Rock", "Psychedelic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_335"}}
+{"title": "Money", "artist": "Pink Floyd", "album": "The Dark Side of the Moon", "year": 1973, "genre": ["Progressive Rock", "Classic Rock", "Psychedelic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_336"}}
+{"title": "Time", "artist": "Pink Floyd", "album": "The Dark Side of the Moon", "year": 1973, "genre": ["Progressive Rock", "Classic Rock", "Psychedelic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_337"}}
+{"title": "Wish You Were Here", "artist": "Pink Floyd", "album": "Wish You Were Here", "year": 1975, "genre": ["Progressive Rock", "Classic Rock", "Psychedelic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_338"}}
+{"title": "Kiss", "artist": "Prince", "album": "Parade", "year": 1986, "genre": ["80S", "Funk", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_339"}}
+{"title": "Little Red Corvette", "artist": "Prince", "album": "1999", "year": 1982, "genre": ["80S", "Pop", "Funk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_340"}}
+{"title": "Purple Rain", "artist": "Prince", "album": "Purple Rain", "year": 1984, "genre": ["80S", "Pop", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_341"}}
+{"title": "Raspberry Beret", "artist": "Prince", "album": "Around the World in a Day", "year": 1985, "genre": ["80S", "Pop", "Prince"]}
+{"index": {"_index": "songs_semantic", "_id": "song_342"}}
+{"title": "Sign 'O' the Times", "artist": "Prince", "album": "Sign O' the Times", "year": 1987, "genre": ["80S", "Pop", "Funk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_343"}}
+{"title": "When Doves Cry", "artist": "Prince", "album": "Purple Rain", "year": 1984, "genre": ["80S", "Funk", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_344"}}
+{"title": "Another One Bites the Dust", "artist": "Queen", "album": "The Game", "year": 1980, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_345"}}
+{"title": "Bohemian Rhapsody", "artist": "Queen", "album": "A Night at the Opera", "year": 1975, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_346"}}
+{"title": "Don't Stop Me Now", "artist": "Queen", "album": "Jazz", "year": 1978, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_347"}}
+{"title": "Radio Ga Ga", "artist": "Queen", "album": "The Works", "year": 1984, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_348"}}
+{"title": "Somebody to Love", "artist": "Queen", "album": "A Day at the Races", "year": 1976, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_349"}}
+{"title": "Under Pressure", "artist": "Queen", "album": "Hot Space", "year": 1982, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_350"}}
+{"title": "We Are the Champions", "artist": "Queen", "album": "News of the World", "year": 1977, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_351"}}
+{"title": "We Will Rock You", "artist": "Queen", "album": "News of the World", "year": 1977, "genre": ["Classic Rock", "Rock", "Queen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_352"}}
+{"title": "Everybody Hurts", "artist": "R.E.M.", "album": "Automatic for the People", "year": 1993, "genre": ["Rock", "90S", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_353"}}
+{"title": "Losing My Religion", "artist": "R.E.M.", "album": "Out of Time", "year": 1991, "genre": ["Rock", "90S", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_354"}}
+{"title": "Man on the Moon", "artist": "R.E.M.", "album": "Automatic for the People", "year": 1992, "genre": ["Rock", "90S", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_355"}}
+{"title": "Shiny Happy People", "artist": "R.E.M.", "album": "Out of Time", "year": 1991, "genre": ["Rock", "90S", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_356"}}
+{"title": "The One I Love", "artist": "R.E.M.", "album": "Document", "year": 1987, "genre": ["Rock", "90S", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_357"}}
+{"title": "Creep", "artist": "Radiohead", "album": "Pablo Honey", "year": 1992, "genre": ["Alternative", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_358"}}
+{"title": "Fake Plastic Trees", "artist": "Radiohead", "album": "The Bends", "year": 1995, "genre": ["Alternative", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_359"}}
+{"title": "High and Dry", "artist": "Radiohead", "album": "The Bends", "year": 1995, "genre": ["Alternative", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_360"}}
+{"title": "Karma Police", "artist": "Radiohead", "album": "OK Computer", "year": 1997, "genre": ["Alternative", "Alternative Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_361"}}
+{"title": "Paranoid Android", "artist": "Radiohead", "album": "OK Computer", "year": 1997, "genre": ["Alternative Rock", "Alternative", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_362"}}
+{"title": "By the Way", "artist": "Red Hot Chili Peppers", "album": "By the Way", "year": 2002, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_363"}}
+{"title": "Californication", "artist": "Red Hot Chili Peppers", "album": "Californication", "year": 1999, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_364"}}
+{"title": "Dani California", "artist": "Red Hot Chili Peppers", "album": "Stadium Arcadium", "year": 2006, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_365"}}
+{"title": "Give It Away", "artist": "Red Hot Chili Peppers", "album": "Blood Sugar Sex Magik", "year": 1991, "genre": ["Rock", "Funk Rock", "Funk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_366"}}
+{"title": "Otherside", "artist": "Red Hot Chili Peppers", "album": "Californication", "year": 1999, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_367"}}
+{"title": "Scar Tissue", "artist": "Red Hot Chili Peppers", "album": "Californication", "year": 1999, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_368"}}
+{"title": "Under the Bridge", "artist": "Red Hot Chili Peppers", "album": "Blood Sugar Sex Magik", "year": 1991, "genre": ["Rock", "Alternative", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_369"}}
+{"title": "Diamonds", "artist": "Rihanna", "album": "Unapologetic", "year": 2012, "genre": ["Pop", "Rihanna", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_370"}}
+{"title": "Disturbia", "artist": "Rihanna", "album": "Good Girl Gone Bad: Reloaded", "year": 2008, "genre": ["Pop", "Dance", "Rihanna"]}
+{"index": {"_index": "songs_semantic", "_id": "song_371"}}
+{"title": "Only Girl (In the World)", "artist": "Rihanna", "album": "Loud", "year": 2010, "genre": ["Dance", "Pop", "Rihanna"]}
+{"index": {"_index": "songs_semantic", "_id": "song_372"}}
+{"title": "Stay", "artist": "Rihanna", "album": "Unapologetic", "year": 2012, "genre": ["Pop", "Rnb", "Rihanna"]}
+{"index": {"_index": "songs_semantic", "_id": "song_373"}}
+{"title": "Umbrella (feat. Jay-Z)", "artist": "Rihanna", "album": "Good Girl Gone Bad", "year": 2007, "genre": ["Pop", "Rnb", "Rihanna"]}
+{"index": {"_index": "songs_semantic", "_id": "song_374"}}
+{"title": "We Found Love (feat. Calvin Harris)", "artist": "Rihanna", "album": "Talk That Talk", "year": 2011, "genre": ["Pop", "Rihanna", "Rnb"]}
+{"index": {"_index": "songs_semantic", "_id": "song_375"}}
+{"title": "Lay Me Down", "artist": "Sam Smith", "album": "In the Lonely Hour", "year": 2014, "genre": ["Soul", "Pop", "2014"]}
+{"index": {"_index": "songs_semantic", "_id": "song_376"}}
+{"title": "Stay with Me", "artist": "Sam Smith", "album": "In the Lonely Hour", "year": 2014, "genre": ["Soul", "Pop", "2014"]}
+{"index": {"_index": "songs_semantic", "_id": "song_377"}}
+{"title": "Writing's on the Wall", "artist": "Sam Smith", "album": "The Writing's on the Wall", "year": 2015, "genre": ["Soul", "Pop", "2014"]}
+{"index": {"_index": "songs_semantic", "_id": "song_378"}}
+{"title": "Maria Maria (ft. The Product G&B)", "artist": "Santana", "album": "Supernatural", "year": 1999, "genre": ["Rock", "Classic Rock", "Latin"]}
+{"index": {"_index": "songs_semantic", "_id": "song_379"}}
+{"title": "Oye Como Va", "artist": "Santana", "album": "Abraxas", "year": 1970, "genre": ["Rock", "Classic Rock", "Latin"]}
+{"index": {"_index": "songs_semantic", "_id": "song_380"}}
+{"title": "Smooth (ft. Rob Thomas)", "artist": "Santana", "album": "Supernatural", "year": 1999, "genre": ["Rock", "Classic Rock", "Latin"]}
+{"index": {"_index": "songs_semantic", "_id": "song_381"}}
+{"title": "Man! I Feel Like a Woman!", "artist": "Shania Twain", "album": "Come On Over", "year": 1997, "genre": ["Country", "Pop", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_382"}}
+{"title": "That Don't Impress Me Much", "artist": "Shania Twain", "album": "Come On Over", "year": 1997, "genre": ["Country", "Pop", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_383"}}
+{"title": "You're Still the One", "artist": "Shania Twain", "album": "Come On Over", "year": 1997, "genre": ["Country", "Shania Twain", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_384"}}
+{"title": "Chandelier", "artist": "Sia", "album": "1000 Forms of Fear", "year": 2014, "genre": ["Pop", "Best Of 2014", "Australian"]}
+{"index": {"_index": "songs_semantic", "_id": "song_385"}}
+{"title": "Cheap Thrills", "artist": "Sia", "album": "This Is Acting", "year": 2016, "genre": ["Pop", "Dance", "Dancehall"]}
+{"index": {"_index": "songs_semantic", "_id": "song_386"}}
+{"title": "Elastic Heart", "artist": "Sia", "album": "1000 Forms of Fear", "year": 2014, "genre": ["Pop", "Soul", "Sia"]}
+{"index": {"_index": "songs_semantic", "_id": "song_387"}}
+{"title": "Bridge Over Troubled Water", "artist": "Simon & Garfunkel", "album": "Bridge Over Troubled Water", "year": 1970, "genre": ["Folk", "Classic Rock", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_388"}}
+{"title": "Mrs. Robinson", "artist": "Simon & Garfunkel", "album": "Bookends", "year": 1968, "genre": ["Folk", "Classic Rock", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_389"}}
+{"title": "The Sound of Silence", "artist": "Simon & Garfunkel", "album": "Sounds of Silence", "year": 1964, "genre": ["Folk", "Classic Rock", "Singer-Songwriter"]}
+{"index": {"_index": "songs_semantic", "_id": "song_390"}}
+{"title": "Black Hole Sun", "artist": "Soundgarden", "album": "Superunknown", "year": 1994, "genre": ["Grunge", "90S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_391"}}
+{"title": "Rusty Cage", "artist": "Soundgarden", "album": "Badmotorfinger", "year": 1991, "genre": ["Grunge", "90S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_392"}}
+{"title": "Spoonman", "artist": "Soundgarden", "album": "Superunknown", "year": 1994, "genre": ["Grunge", "Alternative Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_393"}}
+{"title": "2 Become 1", "artist": "Spice Girls", "album": "Spice", "year": 1996, "genre": ["Pop", "90S", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_394"}}
+{"title": "Stop", "artist": "Spice Girls", "album": "Spiceworld", "year": 1997, "genre": ["Pop", "90S", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_395"}}
+{"title": "Wannabe", "artist": "Spice Girls", "album": "Spice", "year": 1996, "genre": ["Pop", "90S", "Dance"]}
+{"index": {"_index": "songs_semantic", "_id": "song_396"}}
+{"title": "Higher Ground", "artist": "Stevie Wonder", "album": "Innervisions", "year": 1973, "genre": ["Soul", "70S", "Funk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_397"}}
+{"title": "I Just Called to Say I Love You", "artist": "Stevie Wonder", "album": "The Woman in Red", "year": 1984, "genre": ["Soul", "80S", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_398"}}
+{"title": "I Was Made to Love Her", "artist": "Stevie Wonder", "album": "I Was Made to Love Her", "year": 1967, "genre": ["Soul", "70S", "Funk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_399"}}
+{"title": "Isn't She Lovely", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1976, "genre": ["Soul", "70S", "Motown"]}
+{"index": {"_index": "songs_semantic", "_id": "song_400"}}
+{"title": "Sir Duke", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1977, "genre": ["Soul", "Funk", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_401"}}
+{"title": "Superstition", "artist": "Stevie Wonder", "album": "Talking Book", "year": 1972, "genre": ["Funk", "Soul", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_402"}}
+{"title": "Creep", "artist": "Stone Temple Pilots", "album": "Core", "year": 1992, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_403"}}
+{"title": "Plush", "artist": "Stone Temple Pilots", "album": "Core", "year": 1992, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_404"}}
+{"title": "Vasoline", "artist": "Stone Temple Pilots", "album": "Purple", "year": 1994, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_405"}}
+{"title": "Aerials", "artist": "System of a Down", "album": "Toxicity", "year": 2001, "genre": ["Alternative Metal", "Metal", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_406"}}
+{"title": "B.Y.O.B.", "artist": "System of a Down", "album": "Mezmerize", "year": 2005, "genre": ["Alternative Metal", "Metal", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_407"}}
+{"title": "Chop Suey!", "artist": "System of a Down", "album": "Toxicity", "year": 2001, "genre": ["Alternative Metal", "Metal", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_408"}}
+{"title": "Toxicity", "artist": "System of a Down", "album": "Toxicity", "year": 2001, "genre": ["Alternative Metal", "Metal", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_409"}}
+{"title": "No Scrubs", "artist": "TLC", "album": "FanMail", "year": 1999, "genre": ["Rnb", "90S", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_410"}}
+{"title": "Waterfalls", "artist": "TLC", "album": "CrazySexyCool", "year": 1994, "genre": ["90S", "Rnb", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_411"}}
+{"title": "Anti-Hero", "artist": "Taylor Swift", "album": "Midnights", "year": 2022, "genre": ["Grunge", "Rock", "90S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_412"}}
+{"title": "Blank Space", "artist": "Taylor Swift", "album": "1989", "year": 2014, "genre": ["Pop", "Love At First Listen", "2014"]}
+{"index": {"_index": "songs_semantic", "_id": "song_413"}}
+{"title": "Cruel Summer", "artist": "Taylor Swift", "album": "Lover", "year": 2019, "genre": ["Electropop", "Pop", "Synthpop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_414"}}
+{"title": "Love Story", "artist": "Taylor Swift", "album": "Fearless", "year": 2008, "genre": ["Country", "Taylor Swift", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_415"}}
+{"title": "Shake It Off", "artist": "Taylor Swift", "album": "1989", "year": 2014, "genre": ["Pop", "2014", "Haters Gonna Hate"]}
+{"index": {"_index": "songs_semantic", "_id": "song_416"}}
+{"title": "God Only Knows", "artist": "The Beach Boys", "album": "Pet Sounds", "year": 1966, "genre": ["60S", "Classic Rock", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_417"}}
+{"title": "Good Vibrations", "artist": "The Beach Boys", "album": "Smiley Smile", "year": 1967, "genre": ["60S", "Pop", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_418"}}
+{"title": "Wouldn't It Be Nice", "artist": "The Beach Boys", "album": "Pet Sounds", "year": 1966, "genre": ["60S", "Pop", "Oldies"]}
+{"index": {"_index": "songs_semantic", "_id": "song_419"}}
+{"title": "A Day in the Life", "artist": "The Beatles", "album": "Sgt. Pepper's Lonely Hearts Club Band", "year": 1967, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_420"}}
+{"title": "Blackbird", "artist": "The Beatles", "album": "The Beatles", "year": 1968, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_421"}}
+{"title": "Come Together", "artist": "The Beatles", "album": "Abbey Road", "year": 1969, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_422"}}
+{"title": "Eleanor Rigby", "artist": "The Beatles", "album": "Revolver", "year": 1966, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_423"}}
+{"title": "Here Comes the Sun", "artist": "The Beatles", "album": "Abbey Road", "year": 1969, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_424"}}
+{"title": "Hey Jude", "artist": "The Beatles", "album": "Past Masters", "year": 1968, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_425"}}
+{"title": "In My Life", "artist": "The Beatles", "album": "Rubber Soul", "year": 1965, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_426"}}
+{"title": "Let It Be", "artist": "The Beatles", "album": "Let It Be", "year": 1970, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_427"}}
+{"title": "Norwegian Wood", "artist": "The Beatles", "album": "Rubber Soul", "year": 1965, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_428"}}
+{"title": "Something", "artist": "The Beatles", "album": "Abbey Road", "year": 1969, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_429"}}
+{"title": "Strawberry Fields Forever", "artist": "The Beatles", "album": "Magical Mystery Tour", "year": 1967, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_430"}}
+{"title": "Twist and Shout", "artist": "The Beatles", "album": "Please Please Me", "year": 1963, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_431"}}
+{"title": "With a Little Help from My Friends", "artist": "The Beatles", "album": "Sgt. Pepper's Lonely Hearts Club Band", "year": 1967, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_432"}}
+{"title": "Yesterday", "artist": "The Beatles", "album": "Help!", "year": 1965, "genre": ["Classic Rock", "60S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_433"}}
+{"title": "Boys Don't Cry", "artist": "The Cure", "album": "Boys Don't Cry", "year": 1980, "genre": ["New Wave", "80S", "Post-Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_434"}}
+{"title": "Close to Me", "artist": "The Cure", "album": "The Head on the Door", "year": 1985, "genre": ["80S", "New Wave", "Post-Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_435"}}
+{"title": "Friday I'm in Love", "artist": "The Cure", "album": "Wish", "year": 1992, "genre": ["New Wave", "80S", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_436"}}
+{"title": "Lovesong", "artist": "The Cure", "album": "Disintegration", "year": 1989, "genre": ["New Wave", "80S", "Post-Punk"]}
+{"index": {"_index": "songs_semantic", "_id": "song_437"}}
+{"title": "Break on Through (To the Other Side)", "artist": "The Doors", "album": "The Doors", "year": 1967, "genre": ["Classic Rock", "Psychedelic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_438"}}
+{"title": "Light My Fire", "artist": "The Doors", "album": "The Doors", "year": 1967, "genre": ["Classic Rock", "Psychedelic Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_439"}}
+{"title": "People Are Strange", "artist": "The Doors", "album": "Strange Days", "year": 1967, "genre": ["Classic Rock", "Psychedelic Rock", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_440"}}
+{"title": "Riders on the Storm", "artist": "The Doors", "album": "L.A. Woman", "year": 1971, "genre": ["Classic Rock", "Psychedelic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_441"}}
+{"title": "All These Things That I've Done", "artist": "The Killers", "album": "Hot Fuss", "year": 2004, "genre": ["Rock", "Indie Rock", "Indie"]}
+{"index": {"_index": "songs_semantic", "_id": "song_442"}}
+{"title": "Human", "artist": "The Killers", "album": "Day & Age", "year": 2008, "genre": ["Indie Rock", "Indie", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_443"}}
+{"title": "Mr. Brightside", "artist": "The Killers", "album": "Hot Fuss", "year": 2003, "genre": ["Rock", "Indie Rock", "Indie"]}
+{"index": {"_index": "songs_semantic", "_id": "song_444"}}
+{"title": "Smile Like You Mean It", "artist": "The Killers", "album": "Hot Fuss", "year": 2004, "genre": ["Indie Rock", "Rock", "Indie"]}
+{"index": {"_index": "songs_semantic", "_id": "song_445"}}
+{"title": "Somebody Told Me", "artist": "The Killers", "album": "Hot Fuss", "year": 2004, "genre": ["Rock", "Indie Rock", "Indie"]}
+{"index": {"_index": "songs_semantic", "_id": "song_446"}}
+{"title": "Daydream Believer", "artist": "The Monkees", "album": "The Birds The Bees & The Monkees", "year": 1967, "genre": ["60S", "Classic Rock", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_447"}}
+{"title": "I'm a Believer", "artist": "The Monkees", "album": "More of The Monkees", "year": 1966, "genre": ["60S", "Classic Rock", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_448"}}
+{"title": "Every Breath You Take", "artist": "The Police", "album": "Synchronicity", "year": 1983, "genre": ["80S", "Rock", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_449"}}
+{"title": "Message in a Bottle", "artist": "The Police", "album": "Reggatta de Blanc", "year": 1979, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_450"}}
+{"title": "Roxanne", "artist": "The Police", "album": "Outlandos d'Amour", "year": 1978, "genre": ["Rock", "Classic Rock", "80S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_451"}}
+{"title": "Angie", "artist": "The Rolling Stones", "album": "Goats Head Soup", "year": 1973, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_452"}}
+{"title": "Brown Sugar", "artist": "The Rolling Stones", "album": "Sticky Fingers", "year": 1971, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_453"}}
+{"title": "Jumping Jack Flash", "artist": "The Rolling Stones", "album": "Through the Past Darkly", "year": 1968, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_454"}}
+{"title": "Paint It Black", "artist": "The Rolling Stones", "album": "Aftermath", "year": 1966, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_455"}}
+{"title": "Start Me Up", "artist": "The Rolling Stones", "album": "Tattoo You", "year": 1981, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_456"}}
+{"title": "Sympathy for the Devil", "artist": "The Rolling Stones", "album": "Beggars Banquet", "year": 1968, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_457"}}
+{"title": "Wild Horses", "artist": "The Rolling Stones", "album": "Sticky Fingers", "year": 1971, "genre": ["Classic Rock", "Rock", "British"]}
+{"index": {"_index": "songs_semantic", "_id": "song_458"}}
+{"title": "Baby Love", "artist": "The Supremes", "album": "Where Did Our Love Go", "year": 1964, "genre": ["Soul", "Motown", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_459"}}
+{"title": "Stop! In the Name of Love", "artist": "The Supremes", "album": "More Hits by The Supremes", "year": 1965, "genre": ["Soul", "Motown", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_460"}}
+{"title": "You Can't Hurry Love", "artist": "The Supremes", "album": "The Supremes A' Go-Go", "year": 1966, "genre": ["Soul", "Motown", "60S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_461"}}
+{"title": "Ain't Too Proud to Beg", "artist": "The Temptations", "album": "Gettin' Ready", "year": 1966, "genre": ["Soul", "Motown", "Oldies"]}
+{"index": {"_index": "songs_semantic", "_id": "song_462"}}
+{"title": "My Girl", "artist": "The Temptations", "album": "The Temptations Sing Smokey", "year": 1965, "genre": ["Soul", "Motown", "Oldies"]}
+{"index": {"_index": "songs_semantic", "_id": "song_463"}}
+{"title": "Blinding Lights", "artist": "The Weeknd", "album": "After Hours", "year": 2019, "genre": ["Synthwave", "Synthpop", "Pop"]}
+{"index": {"_index": "songs_semantic", "_id": "song_464"}}
+{"title": "Can't Feel My Face", "artist": "The Weeknd", "album": "Beauty Behind the Madness", "year": 2015, "genre": ["Rnb", "Pop", "Love At First Listen"]}
+{"index": {"_index": "songs_semantic", "_id": "song_465"}}
+{"title": "Save Your Tears", "artist": "The Weeknd", "album": "After Hours", "year": 2020, "genre": ["Synthpop", "Pop", "-1001740215468"]}
+{"index": {"_index": "songs_semantic", "_id": "song_466"}}
+{"title": "Starboy", "artist": "The Weeknd", "album": "Starboy", "year": 2016, "genre": ["Rnb", "Pop", "2016"]}
+{"index": {"_index": "songs_semantic", "_id": "song_467"}}
+{"title": "The Hills", "artist": "The Weeknd", "album": "Beauty Behind the Madness", "year": 2015, "genre": ["Rnb", "Electronic", "Trap"]}
+{"index": {"_index": "songs_semantic", "_id": "song_468"}}
+{"title": "Baba O'Riley", "artist": "The Who", "album": "Who's Next", "year": 1971, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_469"}}
+{"title": "My Generation", "artist": "The Who", "album": "My Generation", "year": 1965, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_470"}}
+{"title": "Pinball Wizard", "artist": "The Who", "album": "Tommy", "year": 1969, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_471"}}
+{"title": "Won't Get Fooled Again", "artist": "The Who", "album": "Who's Next", "year": 1971, "genre": ["Classic Rock", "Rock", "70S"]}
+{"index": {"_index": "songs_semantic", "_id": "song_472"}}
+{"title": "American Girl", "artist": "Tom Petty", "album": "Tom Petty and the Heartbreakers", "year": 1976, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_473"}}
+{"title": "Free Fallin'", "artist": "Tom Petty", "album": "Full Moon Fever", "year": 1989, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_474"}}
+{"title": "I Won't Back Down", "artist": "Tom Petty", "album": "Full Moon Fever", "year": 1989, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_475"}}
+{"title": "Learning to Fly", "artist": "Tom Petty", "album": "Into the Great Wide Open", "year": 1991, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_476"}}
+{"title": "Running Down a Dream", "artist": "Tom Petty", "album": "Full Moon Fever", "year": 1989, "genre": ["Classic Rock", "80S", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_477"}}
+{"title": "Beautiful Day", "artist": "U2", "album": "All That You Can't Leave Behind", "year": 2000, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_478"}}
+{"title": "I Still Haven't Found What I'm Looking For", "artist": "U2", "album": "The Joshua Tree", "year": 1987, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_479"}}
+{"title": "New Year's Day", "artist": "U2", "album": "War", "year": 1983, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_480"}}
+{"title": "One", "artist": "U2", "album": "Achtung Baby", "year": 1991, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_481"}}
+{"title": "Pride (In the Name of Love)", "artist": "U2", "album": "The Unforgettable Fire", "year": 1984, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_482"}}
+{"title": "Sunday Bloody Sunday", "artist": "U2", "album": "War", "year": 1983, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_483"}}
+{"title": "Where the Streets Have No Name", "artist": "U2", "album": "The Joshua Tree", "year": 1987, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_484"}}
+{"title": "With or Without You", "artist": "U2", "album": "The Joshua Tree", "year": 1987, "genre": ["Rock", "80S", "Classic Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_485"}}
+{"title": "Eruption", "artist": "Van Halen", "album": "Van Halen", "year": 1978, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_486"}}
+{"title": "Hot for Teacher", "artist": "Van Halen", "album": "1984", "year": 1984, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_487"}}
+{"title": "Jump", "artist": "Van Halen", "album": "1984", "year": 1984, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_488"}}
+{"title": "Panama", "artist": "Van Halen", "album": "1984", "year": 1984, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_489"}}
+{"title": "Running with the Devil", "artist": "Van Halen", "album": "Van Halen", "year": 1978, "genre": ["Hard Rock", "Classic Rock", "Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_490"}}
+{"title": "Buddy Holly", "artist": "Weezer", "album": "Weezer", "year": 1994, "genre": ["Rock", "90S", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_491"}}
+{"title": "Hash Pipe", "artist": "Weezer", "album": "Weezer (Green Album)", "year": 2001, "genre": ["Alternative Rock", "Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_492"}}
+{"title": "Island in the Sun", "artist": "Weezer", "album": "Weezer (Green Album)", "year": 2001, "genre": ["Rock", "Alternative", "Alternative Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_493"}}
+{"title": "Say It Ain't So", "artist": "Weezer", "album": "Weezer", "year": 1994, "genre": ["Rock", "Alternative Rock", "Alternative"]}
+{"index": {"_index": "songs_semantic", "_id": "song_494"}}
+{"title": "Greatest Love of All", "artist": "Whitney Houston", "album": "Whitney Houston", "year": 1985, "genre": ["Pop", "Soul", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_495"}}
+{"title": "I Wanna Dance with Somebody", "artist": "Whitney Houston", "album": "Whitney", "year": 1987, "genre": ["Pop", "Soul", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_496"}}
+{"title": "I Will Always Love You", "artist": "Whitney Houston", "album": "The Bodyguard", "year": 1992, "genre": ["Pop", "Soul", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_497"}}
+{"title": "One Moment in Time", "artist": "Whitney Houston", "album": "One Moment in Time", "year": 1988, "genre": ["Pop", "Soul", "Female Vocalists"]}
+{"index": {"_index": "songs_semantic", "_id": "song_498"}}
+{"title": "Gimme All Your Lovin'", "artist": "ZZ Top", "album": "Eliminator", "year": 1983, "genre": ["Blues Rock", "Classic Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_499"}}
+{"title": "Legs", "artist": "ZZ Top", "album": "Eliminator", "year": 1983, "genre": ["Blues Rock", "Classic Rock", "Hard Rock"]}
+{"index": {"_index": "songs_semantic", "_id": "song_500"}}
+{"title": "Sharp Dressed Man", "artist": "ZZ Top", "album": "Eliminator", "year": 1983, "genre": ["Blues Rock", "Classic Rock", "Hard Rock"]}

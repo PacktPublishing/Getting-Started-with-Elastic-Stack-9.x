@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node.js
+node_modules/
+
+# Local secrets and settings — never commit real credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+http_ca.crt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and archives
+*.log
+!Chapter10/**/*.log
+*.zip

@@ -1,0 +1,12 @@
+{
+  "name": "musicbrainz-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small MCP server that looks up artists and recordings in MusicBrainz. Companion to Chapter 12.",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  }
+}

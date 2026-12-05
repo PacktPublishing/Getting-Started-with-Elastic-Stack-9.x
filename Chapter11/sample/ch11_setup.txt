@@ -1,0 +1,134 @@
+# Chapter 11 setup: run these requests in Kibana Dev Tools Console (v9.4.2).
+# 0. Self-managed only: let ML use the memory left after the JVM heap. The chapter's three models
+#    (E5, ELSER, Elastic Rerank) need about 5 GB of ML memory together; the default allowance is smaller.
+PUT _cluster/settings
+{
+  "persistent": {
+    "xpack.ml.use_auto_machine_memory_percent": true
+  }
+}
+
+# 1. Create the E5 inference endpoint (requires a trial or Enterprise subscription and an ML node).
+PUT _inference/text_embedding/my-e5-endpoint
+{
+  "service": "elasticsearch",
+  "service_settings": {
+    "num_allocations": 1,
+    "num_threads": 1,
+    "model_id": ".multilingual-e5-small"
+  }
+}
+
+# 2. Create songs_semantic. copy_to fills title_semantic from title, so the bulk data needs no extra field.
+PUT songs_semantic
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "hyphenated_name": { "type": "word_delimiter_graph", "preserve_original": true }
+      },
+      "analyzer": {
+        "artist_name": {
+          "type": "custom",
+          "tokenizer": "whitespace",
+          "filter": ["hyphenated_name", "lowercase", "asciifolding"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "title": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } },
+        "copy_to": "title_semantic"
+      },
+      "artist": {
+        "type": "text",
+        "analyzer": "artist_name",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "album": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "genre": { "type": "keyword" },
+      "year": { "type": "integer" },
+      "title_semantic": {
+        "type": "semantic_text",
+        "inference_id": "my-e5-endpoint"
+      }
+    }
+  }
+}
+
+# 3. Load the songs. From a terminal, in this folder, with ES_URL (for example https://localhost:9200)
+#    and ELASTIC_PASSWORD set. On the Docker lab from Chapter 2, copy the CA certificate first:
+#    docker cp es01:/usr/share/elasticsearch/config/certs/http_ca.crt .
+#    curl --cacert http_ca.crt -u "elastic:$ELASTIC_PASSWORD" -H 'Content-Type: application/x-ndjson' \
+#      -X POST "$ES_URL/_bulk?refresh=true" --data-binary @bulk_songs_semantic.ndjson
+
+# 4. Create songs_lexical, including the autocomplete and phrase suggester fields used later in the chapter.
+PUT songs_lexical
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "hyphenated_name": { "type": "word_delimiter_graph", "preserve_original": true },
+        "shingle": { "type": "shingle", "min_shingle_size": 2, "max_shingle_size": 3 }
+      },
+      "analyzer": {
+        "artist_name": {
+          "type": "custom",
+          "tokenizer": "whitespace",
+          "filter": ["hyphenated_name", "lowercase", "asciifolding"]
+        },
+        "trigram": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "shingle"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": { "type": "keyword" },
+          "sayt": { "type": "search_as_you_type" },
+          "trigram": { "type": "text", "analyzer": "trigram" }
+        },
+        "copy_to": "title_suggest"
+      },
+      "title_suggest": { "type": "completion" },
+      "artist": {
+        "type": "text",
+        "analyzer": "artist_name",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "album": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "genre": { "type": "keyword" },
+      "year": { "type": "integer" }
+    }
+  }
+}
+
+# 5. Copy the songs into songs_lexical.
+POST _reindex?refresh=true
+{
+  "source": { "index": "songs_semantic" },
+  "dest": { "index": "songs_lexical" }
+}
+
+# 6. Copy the songs into songs, which uses default (dynamic) mappings and the standard analyzer.
+#    The chapter's first example uses it to show a search for "Beyonce" that finds nothing.
+POST _reindex?refresh=true
+{
+  "source": { "index": "songs_semantic" },
+  "dest": { "index": "songs" }
+}
