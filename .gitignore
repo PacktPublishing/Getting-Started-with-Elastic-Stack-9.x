@@ -26,3 +26,7 @@ Thumbs.db
 *.log
 !Chapter10/**/*.log
 *.zip
+
+# Author working notes
+.todo
+*.todo

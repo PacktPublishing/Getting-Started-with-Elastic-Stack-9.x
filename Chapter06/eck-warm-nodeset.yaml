@@ -1,0 +1,32 @@
+# Chapter 6 – cluster1 from Chapter 2 with a warm nodeSet added (ECK)
+# Apply with: kubectl apply -f eck-warm-nodeset.yaml
+# The 10Gi volume leaves room for the frozen cache later in the chapter. To
+# make the node frozen, change the warm nodeSet's config to:
+#   node.roles: ["data_frozen"]
+#   xpack.searchable.snapshot.shared_cache.size: 2gb
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: cluster1
+spec:
+  version: 9.4.2
+  nodeSets:
+  - name: default
+    count: 3
+    config:
+      node.roles: ["master", "data_content", "data_hot", "ingest", "transform", "remote_cluster_client"]
+      node.store.allow_mmap: false
+      xpack.security.audit.enabled: true
+  - name: warm
+    count: 1
+    config:
+      node.roles: ["data_warm"]
+      node.store.allow_mmap: false
+    volumeClaimTemplates:
+    - metadata:
+        name: elasticsearch-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 10Gi

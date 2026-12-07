@@ -1,0 +1,18 @@
+# Chapter 2 – three-node Elasticsearch cluster on ECK (tested with ECK 3.4.1, Elasticsearch 9.4.2)
+# Apply with: kubectl apply -f elasticsearch.yaml
+# Audit logging requires a Gold subscription or higher.
+# node.store.allow_mmap: false works around low vm.max_map_count limits in a lab;
+# in production, remove it and raise vm.max_map_count to 1048576.
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: cluster1
+spec:
+  version: 9.4.2
+  nodeSets:
+  - name: default
+    count: 3
+    config:
+      node.roles: ["master", "data_content", "data_hot", "ingest", "transform", "remote_cluster_client"]
+      node.store.allow_mmap: false
+      xpack.security.audit.enabled: true

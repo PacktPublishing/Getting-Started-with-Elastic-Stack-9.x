@@ -1,9 +1,10 @@
-# Chapter 4: Kibana Essentials: Data Exploration, Analytics and Administration
+# Chapter 4: Kibana Essentials: Data Exploration, Analytics, and Administration
 
-Commands for setting up Fleet and Kibana encryption keys. Replace placeholders such as `<elasticsearch_host>` and IP addresses with values from your own lab environment. Kibana generates the install commands, including tokens, for you under **Fleet**.
+Commands for setting up Stack Monitoring with Fleet, and the Dev Tools requests used in the chapter. Kibana generates the Fleet install commands for you; the versions here show the shape of the commands, with tokens set as environment variables. Replace the example `172.16.0.x` addresses and CA fingerprint with values from your own lab.
 
 | File | Description |
 | ---- | ----------- |
-| `fleetserver-install.sh` | Example command to install Elastic Agent as a Fleet Server |
-| `elasticagent-install.sh` | Example command to install Elastic Agent and enroll it in Fleet |
-| `kibana-encryption-key-generation.md` | Generating Kibana encryption keys with `kibana-encryption-keys` |
+| `kibana-encryption-key-generation.md` | Generating Kibana encryption keys, which Fleet needs |
+| `fleetserver-install.sh` | Installing Elastic Agent as a Fleet Server |
+| `elasticagent-install.sh` | Installing Elastic Agent on each Elasticsearch host and enrolling it in Fleet |
+| `dev-tools-requests.txt` | Dev Tools requests from the chapter and lab exercise 5 |

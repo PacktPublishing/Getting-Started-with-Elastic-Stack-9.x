@@ -1,0 +1,15 @@
+# Chapter 2 – Kibana on ECK, attached to cluster1 (tested with ECK 3.4.1, Kibana 9.4.2)
+# Apply with: kubectl apply -f kibana.yaml
+# Custom banners require a Gold subscription or higher.
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+metadata:
+  name: cluster1
+spec:
+  version: 9.4.2
+  count: 1
+  elasticsearchRef:
+    name: cluster1
+  config:
+    xpack.banners.placement: top
+    xpack.banners.textContent: My First Elastic Deployment

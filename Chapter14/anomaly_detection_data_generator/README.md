@@ -1,6 +1,6 @@
 # Anomaly Detection Data Generator
 
-Generates two weeks of synthetic, ECS-compliant system metrics across three hosts and indexes them into Elasticsearch data streams. The data is used in the Machine Learning exercises in **Chapter 14: Accelerate Root Cause Analysis using Generative AI, AIOps and Machine Learning**.
+Generates 30 days of synthetic, ECS-compliant system metrics across three hosts and indexes them into Elasticsearch data streams. The data is used in the Machine Learning exercises in **Chapter 14: Accelerate Root Cause Analysis using Generative AI, AIOps and Machine Learning**.
 
 Three anomalies are embedded in the dataset — one per metric type, each on a different host — giving the ML jobs a clear signal to detect after training on the preceding baseline.
 
@@ -35,7 +35,7 @@ Open `generate_metrics.py` and edit the `CONFIG` block near the top of the file.
 | `username` | Username — used only when `api_key` is empty | `elastic` |
 | `password` | Password — used only when `api_key` is empty | _(empty)_ |
 | `verify_ssl` | Set to `True` if your cluster uses a trusted certificate | `False` |
-| `days` | Days of metric history to generate | `14` |
+| `days` | Days of metric history to generate | `30` |
 | `interval_seconds` | Seconds between each sample | `60` |
 | `batch_size` | Documents per bulk request | `500` |
 | `namespace` | Data stream namespace | `chapter14` |
@@ -119,7 +119,7 @@ The anomalies are placed in the final third of the data window so the ML jobs ha
 
 Once the script has finished, create one **Single Metric** anomaly detection job per data stream.
 
-In Kibana navigate to **Machine Learning → Anomaly Detection → Create job → Single metric** and use the settings below for each job. Set the time range to the last 14 days for all three.
+In Kibana navigate to **Machine Learning → Anomaly Detection → Create job → Single metric** and use the settings below for each job. Select **Use full data** (or set the time range to the last 30 days) for all three.
 
 **CPU job**
 - Data view: `metrics-system.cpu-chapter14`

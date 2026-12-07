@@ -55,8 +55,7 @@ except ImportError:
 # CONFIGURATION — edit this block before running
 # =============================================================================
 CONFIG = {
-    # Elasticsearch endpoint (include scheme and port)
-    "es_url": "https://<your-elastic-url>",
+    "es_url": "https://<your-elastic-url>",  # include scheme and port
 
     # Authentication.
     # Option 1 (recommended): paste the base64-encoded id:api_key value here.

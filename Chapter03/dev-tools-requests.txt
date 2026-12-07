@@ -1,0 +1,32 @@
+# Chapter 3 – Kibana Dev Tools requests
+# Paste each request into Dev Tools (Stack Management > Dev Tools) and run it.
+
+# Create a native user. Replace <user1_password> with a password of your choice.
+POST /_security/user/user1
+{
+  "password" : "<user1_password>",
+  "roles" : [ "viewer" ],
+  "full_name" : "John Citizen",
+  "email" : "john.citizen@example.com",
+  "metadata" : {}
+}
+
+# Create an API key with read-only access to all indices, valid for 30 days.
+# Copy the response somewhere safe: the key can't be retrieved again.
+POST /_security/api_key
+{
+  "name": "my_apikey",
+  "expiration": "30d",
+  "role_descriptors": {
+    "read-only-role": {
+      "cluster": [],
+      "indices": [
+        {
+          "names": ["*"],
+          "privileges": ["read"]
+        }
+      ]
+    }
+  },
+  "metadata": {}
+}

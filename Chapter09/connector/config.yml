@@ -1,0 +1,18 @@
+# Chapter 9 – MySQL connector configuration (tested with 9.4.2)
+# Kibana generates this file for you when you create the connector; copy it to
+# $HOME/elastic-connectors/config.yml on the sample-app host.
+# verify_certs: false is for this lab only, because it uses self-signed certificates.
+#
+# Run the connector with (add --network host when it shares a host with the sample app):
+#   docker run -v "$HOME/elastic-connectors:/config" --tty --rm --network host docker.elastic.co/integrations/elastic-connectors:9.4.2 /app/bin/elastic-ingest -c /config/config.yml
+#
+# For the MySQL settings to enter in Kibana, see ../sample-app/README.md.
+connectors:
+-
+  connector_id: "<connector_id>"
+  service_type: "mysql"
+  api_key: "<connector_api_key>"
+elasticsearch:
+  host: "https://<elasticsearch_host>:9200"
+  api_key: "<connector_api_key>"
+  verify_certs: false

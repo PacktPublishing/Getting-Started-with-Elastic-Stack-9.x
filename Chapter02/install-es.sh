@@ -1,61 +1,64 @@
-#Installation Steps to run on each VM to install Elastic. 
+# Chapter 2 – Installing Elasticsearch on Debian/Ubuntu VMs (tested with 9.4.2)
+#
+# These are the commands from "Using the Debian package repository",
+# "Running Elasticsearch and Kibana", and "Adding nodes to the cluster".
+# Run them step by step rather than as one script: some steps run on the
+# first node only, some on each new node. For RPM or archive installs, see
+# the chapter.
+
+# ── On every Elasticsearch node ────────────────────────────────────────────
+
+# 1. Import the Elasticsearch PGP key.
 wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
 
-sudo apt-get install apt-transport-https
+# 2. Update the package lists. On releases older than Ubuntu 18.04 or
+#    Debian 10, also run: sudo apt-get install apt-transport-https
+sudo apt-get update
 
+# 3. Add the Elastic repository definition.
 echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/9.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-9.x.list
 
-sudo apt-get update && sudo apt-get install elasticsearch=9.1.3
+# 4. Install Elasticsearch, pinned to the version used in the book.
+#    Copy the elastic user password from the installation output.
+sudo apt-get update && sudo apt-get install elasticsearch=9.4.2
 
-#Enable systemctl for running Elastic 
-sudo /bin/systemctl daemon-reload
-sudo /bin/systemctl enable elasticsearch.service
+# ── On the first node ──────────────────────────────────────────────────────
 
-#Install Elastic onto two other nodes and enable systemctl 
+# 5. Add the lab's node roles to /etc/elasticsearch/elasticsearch.yml
+#    (see elasticsearch.yml in this folder for an example):
+#      node.roles: ["master", "data_content", "data_hot", "ingest", "transform", "remote_cluster_client"]
 
-# On Node 1, edit Elasticsearch.yml with cluster configuration. 
-sudo vi /etc/elasticsearch/elasticsearch.yml
+# 6. Enable and start Elasticsearch.
+sudo systemctl daemon-reload
+sudo systemctl enable elasticsearch.service
+sudo systemctl start elasticsearch.service
 
-#Restart Elastic Node 1
+# 7. Allow transport connections from other nodes: in
+#    /etc/elasticsearch/elasticsearch.yml, uncomment the following line, then restart:
+#      transport.host: 0.0.0.0
+sudo systemctl restart elasticsearch.service
 
-#Use curl to confirm running successfully 
-#Use the credentials that were output from the installation script. 
-curl -u "elastic:6L+LWU7xBAvkshZaJz9+" https://localhost:9200 -k
-
-
-#Example output from curl comand 
-{
-  "name" : "es-1",
-  "cluster_name" : "my-lab-cluster",
-  "cluster_uuid" : "2t5hvQkjTEeipCQ_2vPjQw",
-  "version" : {
-    "number" : "9.2.0",
-    "build_flavor" : "default",
-    "build_type" : "deb",
-    "build_hash" : "25d88452371273dd27356c98598287b669a03eae",
-    "build_date" : "2025-10-21T10:06:21.288851013Z",
-    "build_snapshot" : false,
-    "lucene_version" : "10.3.1",
-    "minimum_wire_compatibility_version" : "8.19.0",
-    "minimum_index_compatibility_version" : "8.0.0"
-  },
-  "tagline" : "You Know, for Search"
-}
-
-
-
-#Generate enrolment token from original node to enrol hosts into cluster. 
+# 8. Generate a node enrollment token (valid for 30 minutes; generate a
+#    fresh one for each node you add).
 sudo /usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s node
 
-#Example enrolment token generated
-#eyJ2ZXIiOiI4LjE0LjAiLCJhZHIiOlsi...(truncated)
+# ── On each new node (nodes 2 and 3), before its first start ──────────────
 
-#On Node 2 and 3, reconfigure the node to be part of the Cluster Node 1 by using the enrolment key. 
-sudo /usr/share/elasticsearch/bin/elasticsearch-reconfigure-node --enrollment-token <node_enrollment_token>
+# 9. Reconfigure the node with the token. Answer y when asked to continue.
+sudo /usr/share/elasticsearch/bin/elasticsearch-reconfigure-node --enrollment-token '<node_enrollment_token>'
 
-#Update elasticsearch.yml on Node 2 and 3 with same changes made on node 1, with the excception of the Discovery seed hosts setting (this is populated by the enrolment step). Use es-2 and es-3 for the node name respectively. 
+# 10. Add the same node.roles line as in step 5, then enable and start Elasticsearch.
+sudo systemctl daemon-reload
+sudo systemctl enable elasticsearch.service
+sudo systemctl start elasticsearch.service
 
-#Finally, you can call the /_cat/nodes API Endpoint in Elastic to view the nodes in the cluster which we have just created. 
-#Note that the node with the '*' is the elected Master Node. 
-curl -u "elastic:6L+LWU7xBAvkshZaJz9+" https://localhost:9200/_cat/nodes -k
+# ── Back on the first node ─────────────────────────────────────────────────
 
+# 11. Check that all three nodes have joined. The node marked * is the
+#     elected master. Passing a password with -u leaves it in your shell
+#     history, so do not do this outside of a lab environment.
+sudo curl --cacert /etc/elasticsearch/certs/http_ca.crt -u 'elastic:<elastic_password>' 'https://localhost:9200/_cat/nodes?v'
+
+# 12. Comment out or remove cluster.initial_master_nodes in
+#     /etc/elasticsearch/elasticsearch.yml, then restart.
+sudo systemctl restart elasticsearch.service

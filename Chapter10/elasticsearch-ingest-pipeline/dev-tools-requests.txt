@@ -1,0 +1,23 @@
+# Chapter 10 – Using the nginx-log-processing ingest pipeline
+# Create the pipeline first: in Kibana (Stack Management > Ingest Pipelines), or
+# by running the request in ingest-pipeline.json in Dev Tools.
+
+# Create an index that uses the pipeline by default
+PUT nginx-logs
+{
+  "settings": {
+    "index.default_pipeline": "nginx-log-processing"
+  }
+}
+
+# Send in a few events
+POST /nginx-logs/_bulk
+{ "index": {} }
+{ "message": "192.168.1.105 - john_doe [04/Jun/2026:10:23:45 +0000] \"GET /products/shoes?size=10 HTTP/1.1\" 200 4823", "source": "nginx" }
+{ "index": {} }
+{ "message": "203.0.113.42 - jane_smith [04/Jun/2026:10:31:12 +0000] \"POST /api/cart/add HTTP/1.1\" 201 312", "source": "nginx" }
+{ "index": {} }
+{ "message": "198.51.100.77 - - [04/Jun/2026:10:45:03 +0000] \"GET /images/logo.png HTTP/1.1\" 404 0", "source": "nginx" }
+
+# View the processed documents
+GET /nginx-logs/_search

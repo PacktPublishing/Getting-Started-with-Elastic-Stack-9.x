@@ -33,7 +33,7 @@ Many files contain placeholders such as `<elasticsearch_host>`, `<your_api_key>`
 | 4 | Kibana Essentials: Data Exploration, Analytics and Administration | [Chapter04](Chapter04) |
 | 5 | Structuring and Organizing Your Elasticsearch Indices | [Chapter05](Chapter05) |
 | 6 | Cost and Resilience: Managing Data Over Time | [Chapter06](Chapter06) |
-| 7 | Manipulating and Alerting on Data with Elasticsearch | — |
+| 7 | Manipulating and Alerting on Data with Elasticsearch | [Chapter07](Chapter07) |
 | 8 | Running Machine Learning Jobs on Elasticsearch | — |
 | 9 | Unlocking Data Sources: A Guide to Elastic's Ingestion Tools | [Chapter09](Chapter09) |
 | 10 | Processing, Transforming and Normalizing Data with Elastic | [Chapter10](Chapter10) |
@@ -58,10 +58,12 @@ The examples were tested on Elastic Stack 9.4.2. Later 9.x releases should work 
 | Software required | Chapters | OS required |
 | ----------------- | -------- | ----------- |
 | Elastic Stack 9.4.x (Elasticsearch, Kibana, Elastic Agent, Logstash) | 2–17 | Linux (Ubuntu 22.04 or 24.04 recommended) |
-| Python 3.8+ | 9, 14, 15, 16 | Linux, macOS, or Windows |
-| Node.js | 12 | Linux, macOS, or Windows |
+| Python 3.8+ | 9, 10, 14, 15, 16 | Linux, macOS, or Windows |
+| Node.js 22+ | 12 | Linux, macOS, or Windows |
 | An LLM connector (for example, OpenAI, Azure OpenAI, or Amazon Bedrock) | 12, 14, 16 | — |
 | Azure subscription (optional, for the CSPM example) | 15 | — |
+| Docker (optional: Docker lab, Eland, connectors, Open Crawler) | 2, 6, 8, 9 | Linux, macOS, or Windows |
+| Terraform or OpenTofu (optional, IaC examples) | 2 | Linux, macOS, or Windows |
 
 Many features in the book need a paid subscription. A 30-day trial, started from within Kibana, enables the Enterprise tier with all features. Each chapter calls out the subscription tier you need for its lab exercises.
 

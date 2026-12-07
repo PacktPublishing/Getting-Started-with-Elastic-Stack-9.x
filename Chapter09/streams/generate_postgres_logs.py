@@ -7,8 +7,7 @@ an Elasticsearch deployment.
 
 Configuration
 -------------
-Edit the CONFIG block below — it is the single place you need to change
-settings before running the script.
+Edit the CONFIG block below: es_url (line 34) and api_key (line 38).
 
 Requirements
 ------------
@@ -32,14 +31,13 @@ from datetime import datetime, timedelta
 # =============================================================================
 CONFIG = {
     # Elasticsearch endpoint (include scheme and port)
-    "es_url":     "https://172.16.0.4:9200",
+    "es_url":     "https://<elasticsearch_host>:9200",
 
-    # API key — base64-encoded id:secret value
-    # (the first line from api_Keys.txt)
+    # API key: the base64-encoded value Kibana shows when you create the key
+    # (Stack Management > API keys).
     "api_key":    "<your_api_key>",
 
-    # Elasticsearch index to write logs into
-    "index":      "postgres-logs",
+    # Logs are always sent to the logs.ecs stream (see bulk_index below).
 
     # Total number of log events to generate
     "num_events": 500,
@@ -47,8 +45,8 @@ CONFIG = {
     # Number of events sent per bulk request
     "batch_size": 50,
 
-    # Set to False if your Elasticsearch uses a valid, trusted TLS certificate.
-    # True suppresses the self-signed-cert warning for lab/dev setups.
+    # False skips TLS certificate verification, for lab clusters with
+    # self-signed certificates. Set to True if your cluster uses a trusted one.
     "verify_ssl": False,
 
     # PostgreSQL hostname that will appear in generated log lines

@@ -1,0 +1,17 @@
+# Chapter 9 – Open Crawler configuration
+# Copy to $HOME/elastic-open-crawler/crawl-config.yml and replace the placeholders.
+# Create the elastic-website index and an API key for it first.
+# ssl_verify: false is for this lab only, because it uses self-signed certificates.
+#
+# Run the crawler with:
+#   sudo docker run -v "$HOME/elastic-open-crawler":/config -it docker.elastic.co/integrations/crawler:latest jruby bin/crawler crawl /config/crawl-config.yml
+output_sink: elasticsearch
+output_index: elastic-website
+elasticsearch:
+  host: https://<elasticsearch_host>
+  port: 9200
+  api_key: <crawler_api_key>
+  pipeline_enabled: false
+  ssl_verify: false
+domains:
+  - url: "https://www.elastic.co"

@@ -1,16 +1,26 @@
+# Enabling HTTPS for Kibana with a self-signed certificate
 
-#For the purposes of this lab, we will create a self-signed certificate for Kibana using the Elasticsearch-certutil.
+These steps follow *Encrypting data in Elasticsearch* in Chapter 3. Replace `<kibana_host>` with the host name or IP address you use to reach Kibana.
 
-sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert -name kibana-server -dns <kibana_host_or_ip> --self-signed --pem
+1. On an Elasticsearch node, generate a self-signed certificate bundle in PEM format. The `--dns` value must match the address you use to access Kibana.
 
-#Copy the generated certifiates to the Kibana configuration location /etc/kibana. You should have the following files in the folder. 
-kibana-server.crt
-kibana-server.key 
+   ```bash
+   sudo /usr/share/elasticsearch/bin/elasticsearch-certutil cert --name kibana-server --dns <kibana_host> --self-signed --pem
+   ```
 
-#update the kibana.yml file to set the following: 
+2. Extract the certificate and key from the zip file and move them to the Kibana configuration directory (`/etc/kibana` by default):
 
-server.ssl.enabled: true
-server.ssl.certificate: /etc/kibana/kibana-server.crt
-server.ssl.key: /etc/kibana/kibana-server.key
+   ```
+   kibana-server.crt
+   kibana-server.key
+   ```
 
-#Restart Kibana.
+3. Add the following settings to `kibana.yml`:
+
+   ```yaml
+   server.ssl.enabled: true
+   server.ssl.certificate: /etc/kibana/kibana-server.crt
+   server.ssl.key: /etc/kibana/kibana-server.key
+   ```
+
+4. Restart Kibana and open `https://<kibana_host>:5601/`. Your browser will warn about the self-signed certificate.

@@ -14,13 +14,17 @@
 #
 # Use a descriptive name for your cluster:
 #
-cluster.name: my-lab-cluster
+cluster.name: cluster1
 #
 # ------------------------------------ Node ------------------------------------
 #
 # Use a descriptive name for the node:
 #
-node.name: es-1
+node.name: node-1
+#
+# The roles the lab nodes use (Chapter 6 adds a warm node, Chapter 8 an ML node):
+#
+node.roles: ["master", "data_content", "data_hot", "ingest", "transform", "remote_cluster_client"]
 #
 # Add custom attributes to the node:
 #
@@ -69,9 +73,11 @@ network.host: 0.0.0.0
 #
 discovery.seed_hosts: ["172.16.0.4","172.16.0.5","172.16.0.6"]
 #
-# Bootstrap the cluster using an initial set of master-eligible nodes:
+# Bootstrap the cluster using an initial set of master-eligible nodes.
+# Set only once, in the security auto-configuration block below: Elasticsearch
+# refuses to start if a setting appears twice in this file.
 #
-cluster.initial_master_nodes: ["es-1"]
+#cluster.initial_master_nodes: ["node-1"]
 #
 # For more information, consult the discovery and cluster formation module documentation.
 #
@@ -105,8 +111,9 @@ xpack.security.transport.ssl:
   keystore.path: certs/transport.p12
   truststore.path: certs/transport.p12
 # Create a new cluster with the current node only
-# Additional nodes can still join the cluster later
-cluster.initial_master_nodes: ["es-1"]
+# Additional nodes can still join the cluster later.
+# Comment this out once the other nodes have joined (see Chapter 2).
+cluster.initial_master_nodes: ["node-1"]
 
 # Allow HTTP API connections from anywhere
 # Connections are encrypted and require user authentication

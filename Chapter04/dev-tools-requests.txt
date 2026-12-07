@@ -1,0 +1,13 @@
+# Chapter 4 – Kibana Dev Tools requests
+# Paste each request into Dev Tools (Stack Management > Dev Tools) and press Ctrl+Enter.
+
+# List the nodes in the cluster, with column headings, sorted by name.
+GET _cat/nodes?v&s=name
+
+# Kibana APIs use the kbn: prefix. List all Spaces.
+GET kbn:/api/spaces/space
+
+# Lab exercise 5
+GET _cluster/health
+GET _cat/indices
+GET _cluster/settings

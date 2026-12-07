@@ -1,0 +1,60 @@
+{
+  "trigger": {
+    "schedule": {
+      "interval": "1m"
+    }
+  },
+  "input": {
+    "search": {
+      "request": {
+        "body": {
+          "size": 0,
+          "query": {
+            "bool": {
+              "filter": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "gte": "now-24h",
+                      "lte": "now"
+                    }
+                  }
+                },
+                {
+                  "range": {
+                    "response": {
+                      "gt": 200
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "indices": [
+          "*kibana_sample_data_logs*"
+        ]
+      }
+    }
+  },
+  "condition": {
+    "compare": {
+      "ctx.payload.hits.total": {
+        "gt": 5
+      }
+    }
+  },
+  "actions": {
+    "my-index-action": {
+      "index": {
+        "index" : "test-watcher-alerts"
+      },
+      "transform": {
+        "script": {
+          "source": "return 'There are ' + ctx.payload.hits.total.toString() + ' documents in your index. Threshold is 5. '",
+          "lang": "painless"
+        }
+      }
+    }
+  }
+}

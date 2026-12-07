@@ -2,7 +2,7 @@
 """
 generate_metrics.py — Chapter 14 sample data generator
 
-Generates two weeks of ECS-compliant system metrics (CPU, memory, and
+Generates 30 days of ECS-compliant system metrics (CPU, memory, and
 filesystem) across three hosts and indexes them into Elasticsearch data
 streams ready for use in the Machine Learning anomaly detection exercises.
 
@@ -66,7 +66,7 @@ CONFIG = {
     "verify_ssl": False,
 
     # Days of metric history to generate.
-    # 14 days gives the ML job a solid training baseline before the anomaly.
+    # 30 days (about four weeks, as in the chapter) gives a solid baseline.
     "days": 30,
 
     # Seconds between each metric sample.

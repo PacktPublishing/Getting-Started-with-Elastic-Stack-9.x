@@ -187,6 +187,21 @@ sudo tail -f /var/log/nginx/error.log
 
 ---
 
+## Connecting the MySQL connector
+
+When you configure the MySQL connector in Chapter 9 and run its container on this machine (add `--network host` to the `docker run` command), use these values:
+
+| Field | Value |
+|-------|-------|
+| Host | `127.0.0.1` |
+| Port | `3306` |
+| Username | `root` |
+| Password | The `MYSQL_ROOT_PASS` you set in `setup.sh` |
+| Database | `inventory` |
+| Comma-separated list of tables | `*` |
+
+---
+
 ## Troubleshooting
 
 | Symptom | Check |

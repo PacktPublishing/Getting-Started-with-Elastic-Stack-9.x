@@ -2,7 +2,7 @@ name: ML Anomaly - Related Anomaly Case Creation
 description: >
   Triggered when an ML anomaly detection alert fires. Checks the ML
   results index for other (lower-scored) anomalies on the same host
-  in the past 30 minutes. If found, raises a case to consolidate
+  in the past 24 hours. If found, raises a case to consolidate
   investigation instead of leaving them as separate alerts.
 enabled: true
 tags: ["observability", "ml", "anomaly-detection", "case-management"]
@@ -11,6 +11,8 @@ triggers:
   - type: alert
 
 consts:
+  # Your Kibana address, used for the link to the Anomaly Explorer in the case.
+  kibana_url: "https://<kibana_host>:5601"
   lookback_window: "24 hours"
   lookback_window_url: "24%20hours"
 
@@ -73,7 +75,7 @@ steps:
                 id: "{{ event.rule.id }}"
                 name: "{{ event.rule.name }}"
               owner: observability "
-              ml_viewer: https://68.218.153.171:5601/app/ml/timeseriesexplorer?_g=(ml:(jobIds:!({{ event.alerts[0].kibana.alert.top_records[0].job_id }})),refreshInterval:(display:Off,pause:!t,value:0),time:(from:{{ consts.lookback_window_url }}%20ago,mode:absolute,to:now))&_a=(timeseriesexplorer:(mlTimeSeriesExplorer:(detectorIndex:0,entities:({{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }}),zoom:(from:%272026-07-10T08:30:00.000Z%27,to:%272026-07-11T09:30:00.000Z%27))))
+              ml_viewer: {{ consts.kibana_url }}/app/ml/timeseriesexplorer?_g=(ml:(jobIds:!({{ event.alerts[0].kibana.alert.top_records[0].job_id }})),refreshInterval:(display:Off,pause:!t,value:0),time:(from:{{ consts.lookback_window_url }}%20ago,mode:absolute,to:now))&_a=(timeseriesexplorer:(mlTimeSeriesExplorer:(detectorIndex:0,entities:({{ event.alerts[0].kibana.alert.top_influencers[0].influencer_field_value }}))))
 
   - name: no_related_anomalies
     type: if

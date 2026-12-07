@@ -1,0 +1,84 @@
+# Chapter 6 – Kibana Dev Tools requests
+# Paste each request into Dev Tools and run it.
+
+# ── Data tiers ─────────────────────────────────────────────
+GET _cat/nodes?v
+
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.awareness.attributes": "rack_id"
+  }
+}
+
+# ── ILM ────────────────────────────────────────────────────
+# Create the policy: see my-first-ilm-policy-api.json (PUT _ilm/policy/my-first-ilm-policy).
+# Create the index template in Kibana first (Index Management), as in the chapter.
+
+# Bootstrap index with a write alias
+PUT my-first-ilm-indices-000001
+{
+  "aliases": {
+    "test-alias": {
+      "is_write_index": true
+    }
+  }
+}
+
+GET my-first-ilm-indices-000001/_ilm/explain
+
+# Attaching a policy to an existing index (example)
+PUT my-index/_settings
+{
+  "index": {
+    "lifecycle": {
+      "name": "my_ilm_policy"
+    }
+  }
+}
+
+POST my-first-ilm-indices-000001/_bulk
+{"index": {"_id": 1}}
+{"message": "message1"}
+{"index": {"_id": 2}}
+{"message": "message2"}
+{"index": {"_id": 3}}
+{"message": "message3"}
+
+POST test-alias/_rollover
+
+GET _cat/indices/my-first-ilm-indices*?v&s=index
+
+# ── Data streams ───────────────────────────────────────────
+PUT _data_stream/my-datastream
+
+GET _cat/indices/*my-datastream*?v&s=index
+
+# ── Snapshots ──────────────────────────────────────────────
+POST _nodes/reload_secure_settings
+
+PUT _snapshot/my-repository
+{
+  "type": "azure",
+  "settings": {
+    "client": "default",
+    "container": "snapshots",
+    "base_path": "/"
+  }
+}
+
+GET _cat/indices/*kibana*?v&s=index
+
+# Replace <snapshot_name> with a snapshot from the Snapshots tab.
+POST _snapshot/my-repository/<snapshot_name>/_restore
+{
+  "indices": "kibana_sample_data_ecommerce,kibana_sample_data_flights",
+  "rename_pattern": "(.+)",
+  "rename_replacement": "$1_restored"
+}
+
+# ── Frozen tier ────────────────────────────────────────────
+POST test-alias/_doc
+{
+  "message": "message4"
+}
