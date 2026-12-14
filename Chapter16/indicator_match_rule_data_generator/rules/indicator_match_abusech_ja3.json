@@ -1,0 +1,71 @@
+{
+  "rule_id": "c16-threat-match-abusech-ja3",
+  "name": "Chapter 16 - AbuseCH JA3 Fingerprint Match",
+  "description": "Detects a TLS connection whose client JA3 fingerprint is listed in the AbuseCH JA3 Fingerprint Blacklist. A JA3 fingerprint identifies the TLS client software that made the connection, so a match points to known malware on the host even when the server it connects to is not in any feed.",
+  "type": "threat_match",
+  "language": "kuery",
+  "index": [
+    "logs-network_traffic.tls-*"
+  ],
+  "query": "tls.client.ja3 : *",
+  "threat_index": [
+    "logs-ti_abusech.ja3_fingerprints-*"
+  ],
+  "threat_query": "@timestamp >= \"now-30d/d\" and event.dataset : \"ti_abusech.ja3_fingerprints\" and threat.indicator.name : *",
+  "threat_language": "kuery",
+  "threat_mapping": [
+    {
+      "entries": [
+        {
+          "field": "tls.client.ja3",
+          "type": "mapping",
+          "value": "threat.indicator.name"
+        }
+      ]
+    }
+  ],
+  "threat_indicator_path": "threat.indicator",
+  "severity": "high",
+  "risk_score": 73,
+  "interval": "5m",
+  "from": "now-9m",
+  "max_signals": 100,
+  "enabled": true,
+  "author": ["Chapter 16 Lab"],
+  "license": "Elastic License v2",
+  "tags": [
+    "Chapter 16",
+    "Custom Rule",
+    "Domain: Network",
+    "Use Case: Threat Detection",
+    "Tactic: Command and Control",
+    "Data Source: Network Packet Capture",
+    "Data Source: AbuseCH",
+    "Rule Type: Indicator Match"
+  ],
+  "false_positives": [
+    "JA3 fingerprints are not unique. A legitimate application that uses the same TLS library and settings as the malware produces the same fingerprint. Check the destination and the application on the host before treating the host as infected."
+  ],
+  "references": [
+    "https://sslbl.abuse.ch/ja3-fingerprints/",
+    "https://attack.mitre.org/techniques/T1573/"
+  ],
+  "note": "## Triage and analysis\n\n### Investigating AbuseCH JA3 Fingerprint Match\n\nThe alert shows the host that made the connection (`host.name`), the server it connected to (`destination.ip`, `destination.port` and, if the client sent one, `tls.client.server_name`) and the JA3 fingerprint (`tls.client.ja3`). The matched indicator is in `threat.enrichments`: `threat.enrichments.indicator.description` is the malware family AbuseCH listed the fingerprint for.\n\n### Possible investigation steps\n\n- Check `threat.enrichments.indicator.first_seen` and `last_seen`. An old listing is a weaker signal than a recent one.\n- In **Discover**, search `logs-network_traffic.tls-*` for `tls.client.ja3 : <fingerprint>` to find every host and destination using the same client. Regular connections at a fixed interval suggest a beacon.\n- Check whether the destination address or domain appears in other threat intelligence feeds.\n- Look at the processes on the host that made network connections at the time of the alert.\n\n### Response and remediation\n\n- If malware is confirmed, isolate the host and block the destination address.\n- Search for the same fingerprint across the network to find other infected hosts.",
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0011",
+        "name": "Command and Control",
+        "reference": "https://attack.mitre.org/tactics/TA0011/"
+      },
+      "technique": [
+        {
+          "id": "T1573",
+          "name": "Encrypted Channel",
+          "reference": "https://attack.mitre.org/techniques/T1573/"
+        }
+      ]
+    }
+  ]
+}

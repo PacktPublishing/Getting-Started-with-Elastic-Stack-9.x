@@ -1,0 +1,161 @@
+# =============================================================================
+# Chapter 16 — Entity analytics: risky hosts and users
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# Use these requests to look behind the scenes, or to assign asset criticality
+# and watchlists with the API instead of the Kibana UI. Changes show at the
+# next hourly risk score calculation.
+#
+# The requests use the default Kibana space. For another space, change the
+# "-default" index suffixes and add /s/<space-id> after "kbn:".
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data and the alerts
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch16entity
+    | STATS events = COUNT(*) BY host.name, user.name
+    | SORT host.name
+  """
+}
+
+# Alerts from the six lab rules, per host and user. risk is the sum of the
+# alerts' risk scores; entity risk scoring weights them so that each extra
+# alert counts for less.
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE kibana.alert.rule.tags == "Entity Analytics Lab"
+      AND kibana.alert.workflow_status == "open"
+    | STATS alerts = COUNT(*), risk = SUM(kibana.alert.risk_score)
+        BY host.name, user.name
+    | SORT risk DESC
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. The entity store
+# -----------------------------------------------------------------------------
+
+GET kbn:/api/security/entity_store/status
+
+# Every host and user in the store has an Entity Unique Identifier (EUID):
+#   host:<host.id>
+#   user:<user.name>@<host.id>@local      (users seen by an endpoint agent)
+GET entities-latest-default/_search
+{
+  "size": 50,
+  "query": { "wildcard": { "entity.id": "*3f6c2a1e-15a1-4c1d-9b11-*" } },
+  "_source": [ "entity.type", "entity.name", "entity.id", "asset.criticality",
+               "entity.attributes.watchlists", "entity.risk" ],
+  "sort": [ { "entity.type": "asc" }, { "entity.id": "asc" } ]
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Risk scores
+# -----------------------------------------------------------------------------
+# host.name and user.name in the risk score indices hold the EUID.
+
+POST _query?format=txt
+{
+  "query": """
+    FROM risk-score.risk-score-latest-default
+    | WHERE host.name LIKE "host:3f6c2a1e-15a1-4c1d-9b11-*"
+    | KEEP host.name, host.risk.calculated_score_norm, host.risk.calculated_level,
+           host.risk.category_1_count, host.risk.criticality_level
+    | SORT host.risk.calculated_score_norm DESC
+  """
+}
+
+POST _query?format=txt
+{
+  "query": """
+    FROM risk-score.risk-score-latest-default
+    | WHERE user.name LIKE "user:*@3f6c2a1e-15a1-4c1d-9b11-*"
+    | KEEP user.name, user.risk.calculated_score_norm, user.risk.calculated_level,
+           user.risk.category_1_count
+    | SORT user.risk.calculated_score_norm DESC
+  """
+}
+
+# The full score document for one entity, including the modifiers list
+# (asset criticality and watchlists) and the alerts that contributed most.
+GET risk-score.risk-score-latest-default/_search
+{
+  "query": { "term": { "host.name": "host:3f6c2a1e-15a1-4c1d-9b11-000000000108" } }
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Assign asset criticality with the API (instead of the entity flyout)
+# -----------------------------------------------------------------------------
+# Levels and multipliers: low_impact 0.5, medium_impact 1, high_impact 1.5,
+# extreme_impact 2. Set "criticality": null to remove it.
+
+PUT kbn:/api/security/entity_store/entities/bulk?force=true
+{
+  "entities": [
+    { "type": "host", "doc": { "entity": { "id": "host:3f6c2a1e-15a1-4c1d-9b11-000000000108" }, "asset": { "criticality": "extreme_impact" } } },
+    { "type": "host", "doc": { "entity": { "id": "host:3f6c2a1e-15a1-4c1d-9b11-000000000106" }, "asset": { "criticality": "high_impact" } } },
+    { "type": "host", "doc": { "entity": { "id": "host:3f6c2a1e-15a1-4c1d-9b11-000000000102" }, "asset": { "criticality": "medium_impact" } } },
+    { "type": "host", "doc": { "entity": { "id": "host:3f6c2a1e-15a1-4c1d-9b11-000000000107" }, "asset": { "criticality": "low_impact" } } }
+  ]
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Create a watchlist and add members with the API (instead of the Watchlists tab)
+# -----------------------------------------------------------------------------
+# riskModifier is between 0 and 2: above 1 raises members' scores, below 1
+# lowers them.
+
+GET kbn:/api/entity_analytics/watchlists/list
+
+POST kbn:/api/entity_analytics/watchlists
+{
+  "name": "Chapter 16 - Departing Employees",
+  "description": "Employees who have handed in their notice.",
+  "riskModifier": 1.8
+}
+
+# Replace <watchlist-id> with the "id" from the response above.
+POST kbn:/api/entity_analytics/watchlists/<watchlist-id>/entities/assign
+{
+  "euids": [ "user:l.nguyen@3f6c2a1e-15a1-4c1d-9b11-000000000103@local" ]
+}
+
+
+# -----------------------------------------------------------------------------
+# 6. Recalculate
+# -----------------------------------------------------------------------------
+# Kibana recalculates risk scores every hour. With
+#   python generate_entity_analytics_data.py --continuous
+# running, each new calculation is printed with the change in every score.
+
+
+# -----------------------------------------------------------------------------
+# 7. Clean up (or run the script with --cleanup)
+# -----------------------------------------------------------------------------
+
+DELETE _data_stream/logs-endpoint.events.process-ch16entity
+DELETE _index_template/logs-endpoint.events-ch16entity
+DELETE _component_template/ch16entity@custom
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-encoded-powershell
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-lsass-dump-comsvcs
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-command-line-archive
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-tunnelling-tool
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-network-scanner
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-sudo-root-shell
+# Watchlists and asset criticality are yours to keep or remove. To delete a
+# watchlist by its id (from the list request in section 5):
+# DELETE kbn:/api/entity_analytics/watchlists/<watchlist-id>

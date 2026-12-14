@@ -1,0 +1,62 @@
+{
+  "rule_id": "c16-query-known-malicious-domain",
+  "name": "Chapter 16 - DNS Lookup of Known Malicious Domain",
+  "description": "Detects a DNS lookup for a domain on the known malicious domain list. A lookup is the first sign that a host is about to connect to the domain, for example after a user clicks a phishing link. The VirusTotal Domain Enrichment workflow adds the domain's reputation to a case.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "logs-endpoint.events.network-*"
+  ],
+  "query": "event.category : \"network\" and event.action : \"lookup_result\" and dns.question.name : \"malware.wicar.org\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "interval": "5m",
+  "from": "now-9m",
+  "max_signals": 100,
+  "enabled": true,
+  "author": ["Chapter 16 Lab"],
+  "license": "Elastic License v2",
+  "tags": [
+    "Chapter 16",
+    "Custom Rule",
+    "Domain: Endpoint",
+    "OS: Windows",
+    "Use Case: Threat Detection",
+    "Tactic: Initial Access",
+    "Data Source: Elastic Defend",
+    "Rule Type: Query",
+    "Response: Workflow"
+  ],
+  "false_positives": [
+    "A security analyst who looks up the domain on purpose, for example with nslookup while investigating, produces the same event. Check the process that made the lookup (process.name) and the user before treating the host as compromised."
+  ],
+  "references": [
+    "https://www.virustotal.com/gui/domain/malware.wicar.org",
+    "https://attack.mitre.org/techniques/T1566/002/"
+  ],
+  "note": "## Triage and analysis\n\n### Investigating DNS Lookup of Known Malicious Domain\n\nThe alert shows the host that made the lookup (`host.name`), the user (`user.name`), the process (`process.name`), the domain (`dns.question.name`) and the address it resolved to (`dns.resolved_ip`).\n\n### Automated response\n\nThe **Chapter 16 - VirusTotal Domain Enrichment** workflow runs when this rule creates an alert. It opens a case with the alert and the domain attached, and adds the VirusTotal report to the case. If the workflow is not attached to the rule, run it from the alert with **Take action → Run workflow**.\n\n### Possible investigation steps\n\n- Open the case and read the VirusTotal report: how many engines flag the domain, and when it was last analysed.\n- Find the process that started the lookup. A browser started by an email client (`process.parent.name : \"OUTLOOK.EXE\"`) suggests the user clicked a link in an email.\n- Search `logs-endpoint.events.network-*` for connections to `dns.resolved_ip` after the lookup, and for the same domain on other hosts.\n- Ask the user whether they received an unexpected email around the time of the alert.\n\n### Response and remediation\n\n- Block the domain and the address it resolved to at the proxy or DNS resolver.\n- Find and remove the phishing email from all mailboxes.\n- If a file was downloaded or a process was started after the connection, isolate the host.",
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0001",
+        "name": "Initial Access",
+        "reference": "https://attack.mitre.org/tactics/TA0001/"
+      },
+      "technique": [
+        {
+          "id": "T1566",
+          "name": "Phishing",
+          "reference": "https://attack.mitre.org/techniques/T1566/",
+          "subtechnique": [
+            {
+              "id": "T1566.002",
+              "name": "Spearphishing Link",
+              "reference": "https://attack.mitre.org/techniques/T1566/002/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

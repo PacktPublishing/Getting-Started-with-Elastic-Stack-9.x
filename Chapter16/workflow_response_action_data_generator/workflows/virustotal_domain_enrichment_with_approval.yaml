@@ -1,0 +1,332 @@
+# =============================================================================
+# Chapter 16 — Workflow: VirusTotal Domain Enrichment with Approval
+#
+# Looks up the domain from a security alert in VirusTotal, opens a case with
+# the alert and the domain attached, and adds the VirusTotal report to the
+# case as a comment.  It then pauses for an analyst to approve blocking the
+# domain, and only adds it to the blocklist if they approve.
+#
+# The workflow has two triggers, so the same steps serve both response modes:
+#
+#   alert   Automated.  Attach the workflow to the rule
+#           "Chapter 16 - DNS Lookup of Known Malicious Domain" under
+#           Actions -> Workflows.  It runs for every new alert.
+#   manual  On demand.  In Security -> Alerts, open an alert and select
+#           Take action -> Run workflow (or More actions -> Run workflow in
+#           the alerts table).  You can also run it from the workflow editor
+#           and type a domain into the "domain" input.
+#
+# Before you save it:
+#   1. Replace PASTE-YOUR-VIRUSTOTAL-API-KEY below with your VirusTotal API
+#      key (https://www.virustotal.com/gui/user/apikey).
+#   2. Make sure "enabled: true" is set.  Only enabled workflows can be
+#      attached to a rule or run from an alert.
+#
+# Requires Elastic Stack 9.4.
+# =============================================================================
+version: "1"
+name: Chapter 16 - VirusTotal Domain Enrichment with Approval
+description: >-
+  Looks up the domain from a security alert in VirusTotal, opens a case with
+  the alert and the domain attached, and adds the VirusTotal report to the
+  case as a comment. It then waits for an analyst to approve blocking the
+  domain.
+enabled: true
+tags: ["Chapter 16", "security", "enrichment", "virustotal", "human-in-the-loop"]
+
+# -----------------------------------------------------------------------------
+# Constants
+# -----------------------------------------------------------------------------
+# The API key is kept here to keep the lab simple.  Anyone who can read the
+# workflow can read the key.  For production, store it in an HTTP connector
+# instead (see the README).
+consts:
+  virustotal_api_key: "PASTE-YOUR-VIRUSTOTAL-API-KEY"
+  virustotal_api: "https://www.virustotal.com/api/v3/domains"
+  virustotal_gui: "https://www.virustotal.com/gui/domain"
+  # Number of engines that must flag the domain as malicious for the verdict
+  # to be "malicious".  Fewer than this, but at least one, is "suspicious".
+  malicious_threshold: 3
+  empty_arr: []
+
+# -----------------------------------------------------------------------------
+# Triggers
+# -----------------------------------------------------------------------------
+triggers:
+  - type: alert
+  - type: manual
+
+# -----------------------------------------------------------------------------
+# Inputs (asked for when you select Run in the workflow editor)
+# -----------------------------------------------------------------------------
+inputs:
+  - name: domain
+    type: string
+    required: false
+    description: >-
+      Domain to look up, for example "malware.wicar.org".  Leave blank when
+      running against an alert: the domain is read from the alert.
+
+# -----------------------------------------------------------------------------
+# Steps
+# -----------------------------------------------------------------------------
+steps:
+
+  # Collect what the later steps need in one place.  When the workflow runs
+  # against an alert, the alert is in event.alerts[0].  When it runs from the
+  # editor, only the domain input is available.
+  - name: read_alert
+    type: data.set
+    with:
+      domain: "{{ event.alerts[0].dns.question.name | default: inputs.domain | strip | downcase }}"
+      alert_id: "{{ event.alerts[0]._id }}"
+      alert_index: "{{ event.alerts[0]._index }}"
+      rule_id: "{{ event.rule.id }}"
+      rule_name: "{{ event.rule.name | default: 'Manual run' }}"
+      host_name: "{{ event.alerts[0].host.name | default: 'n/a' }}"
+      user_name: "{{ event.alerts[0].user.name | default: 'n/a' }}"
+      process_name: "{{ event.alerts[0].process.name | default: 'n/a' }}"
+      resolved_ip: "{{ event.alerts[0].dns.resolved_ip | join: ', ' | default: 'n/a' }}"
+      event_time: "{{ event.alerts[0].kibana.alert.original_time | default: 'n/a' }}"
+      run_mode: "{% if execution.triggeredBy == 'alert' %}automatic (rule action){% else %}manual{% endif %}"
+
+  - name: check_domain
+    type: if
+    condition: "${{ variables.domain == blank }}"
+    steps:
+      - name: log_no_domain
+        type: console
+        with:
+          message: >-
+            No domain to look up.  The alert has no dns.question.name and the
+            domain input is empty.  Nothing to do.
+    else:
+
+      # -----------------------------------------------------------------------
+      # 1. Ask VirusTotal about the domain
+      # -----------------------------------------------------------------------
+      # GET /api/v3/domains/{domain} returns the domain report.  The response
+      # body is in steps.get_domain_report.output.data, and VirusTotal wraps
+      # the report in its own "data" object, so the attributes are at
+      # output.data.data.attributes.
+      #
+      # The free public API allows 4 requests a minute.  A 429 (rate limit)
+      # is retried; if the lookup still fails, the workflow carries on and the
+      # case records the error.
+      - name: get_domain_report
+        type: http
+        timeout: "30s"
+        with:
+          url: "{{ consts.virustotal_api }}/{{ variables.domain }}"
+          method: GET
+          headers:
+            x-apikey: "{{ consts.virustotal_api_key }}"
+            accept: application/json
+        on-failure:
+          retry:
+            max-attempts: 3
+            delay: "20s"
+            strategy: exponential
+          continue: true
+
+      - name: read_report
+        type: data.set
+        with:
+          attrs: "${{ steps.get_domain_report.output.data.data.attributes }}"
+
+      - name: summarise_report
+        type: data.set
+        with:
+          malicious: "${{ variables.attrs.last_analysis_stats.malicious | default: 0 }}"
+          suspicious: "${{ variables.attrs.last_analysis_stats.suspicious | default: 0 }}"
+          harmless: "${{ variables.attrs.last_analysis_stats.harmless | default: 0 }}"
+          undetected: "${{ variables.attrs.last_analysis_stats.undetected | default: 0 }}"
+          reputation: "${{ variables.attrs.reputation | default: 0 }}"
+          votes_malicious: "${{ variables.attrs.total_votes.malicious | default: 0 }}"
+          votes_harmless: "${{ variables.attrs.total_votes.harmless | default: 0 }}"
+          registrar: "{{ variables.attrs.registrar | default: 'n/a' }}"
+          created: "{% if variables.attrs.creation_date %}{{ variables.attrs.creation_date | date: '%Y-%m-%d' }}{% else %}n/a{% endif %}"
+          last_analysed: "{% if variables.attrs.last_analysis_date %}{{ variables.attrs.last_analysis_date | date: '%Y-%m-%d %H:%M UTC' }}{% else %}n/a{% endif %}"
+          tags: "{{ variables.attrs.tags | default: consts.empty_arr | join: ', ' | default: 'none' }}"
+
+
+      # Turn the engine counts into a verdict.  If VirusTotal could not be
+      # reached, the verdict is "unknown" and the case is still opened so an
+      # analyst can follow up.
+      - name: assess
+        type: data.set
+        with:
+          engines: "${{ variables.malicious | plus: variables.suspicious | plus: variables.harmless | plus: variables.undetected }}"
+          verdict: "{% if steps.get_domain_report.error %}unknown{% elsif variables.malicious >= consts.malicious_threshold %}malicious{% elsif variables.malicious > 0 or variables.suspicious > 0 %}suspicious{% else %}clean{% endif %}"
+
+      # Turn the verdict into a case severity.  This is a separate step so
+      # that variables.verdict already exists when it is read.
+      - name: set_case_severity
+        type: data.set
+        with:
+          case_severity: "{% if variables.verdict == 'malicious' %}high{% elsif variables.verdict == 'clean' %}low{% else %}medium{% endif %}"
+
+      # -----------------------------------------------------------------------
+      # 2. Open a case
+      # -----------------------------------------------------------------------
+      - name: create_case
+        type: cases.createCase
+        with:
+          title: "Known malicious domain {{ variables.domain }} looked up on {{ variables.host_name }}"
+          description: |
+            **{{ variables.host_name }}** looked up **`{{ variables.domain }}`**, a domain on the known malicious domain list.
+
+            | | |
+            |---|---|
+            | Host | `{{ variables.host_name }}` |
+            | User | `{{ variables.user_name }}` |
+            | Process | `{{ variables.process_name }}` |
+            | Resolved to | `{{ variables.resolved_ip }}` |
+            | Event time | {{ variables.event_time }} |
+            | Rule | {{ variables.rule_name }} |
+            | VirusTotal verdict | **{{ variables.verdict | upcase }}** ({{ variables.malicious }} of {{ variables.engines }} engines: malicious) |
+
+            The full VirusTotal report is in the comments.
+
+            _Opened by the workflow {{ workflow.name }} ({{ variables.run_mode }} run)._
+          owner: securitySolution
+          severity: "{{ variables.case_severity }}"
+          tags: ["Chapter 16", "workflow", "virustotal", "virustotal:{{ variables.verdict }}"]
+          settings:
+            syncAlerts: true
+
+      # -----------------------------------------------------------------------
+      # 3. Attach the alert and the domain to the case
+      # -----------------------------------------------------------------------
+      # Skipped when the workflow was run from the editor with only a domain.
+      - name: attach_alert
+        type: cases.addAlerts
+        if: "${{ variables.alert_id != blank }}"
+        with:
+          case_id: "{{ steps.create_case.output.case.id }}"
+          alerts:
+            - alertId: "{{ variables.alert_id }}"
+              index: "{{ variables.alert_index }}"
+              rule:
+                id: "{{ variables.rule_id }}"
+                name: "{{ variables.rule_name }}"
+
+      - name: attach_domain
+        type: cases.addObservables
+        with:
+          case_id: "{{ steps.create_case.output.case.id }}"
+          observables:
+            - typeKey: "observable-type-domain"
+              value: "{{ variables.domain }}"
+              description: "VirusTotal verdict: {{ variables.verdict }} ({{ variables.malicious }} malicious engines)"
+
+      # -----------------------------------------------------------------------
+      # 4. Add the VirusTotal report to the case
+      # -----------------------------------------------------------------------
+      - name: add_virustotal_report
+        type: cases.addComment
+        with:
+          case_id: "{{ steps.create_case.output.case.id }}"
+          comment: |
+            ## VirusTotal domain report: `{{ variables.domain }}`
+            {% if steps.get_domain_report.error %}
+            > **The VirusTotal lookup failed:** {{ steps.get_domain_report.error.message }}
+            >
+            > Check the API key in the workflow constants, then run the workflow again from the alert (**Take action → Run workflow**).
+            {% else %}
+            **Verdict: {{ variables.verdict | upcase }}**. {{ variables.malicious }} of {{ variables.engines }} engines flag the domain as malicious and {{ variables.suspicious }} as suspicious (threshold for malicious: {{ consts.malicious_threshold }}).
+
+            | Detection | |
+            |---|---|
+            | Malicious | {{ variables.malicious }} |
+            | Suspicious | {{ variables.suspicious }} |
+            | Harmless | {{ variables.harmless }} |
+            | Undetected | {{ variables.undetected }} |
+            | Reputation | {{ variables.reputation }} |
+            | Community votes | {{ variables.votes_malicious }} malicious, {{ variables.votes_harmless }} harmless |
+            | Last analysed | {{ variables.last_analysed }} |
+
+            | Domain | |
+            |---|---|
+            | Registrar | {{ variables.registrar }} |
+            | Created | {{ variables.created }} |
+            | Tags | {{ variables.tags }} |
+            {% endif %}
+            [Open the full report in VirusTotal]({{ consts.virustotal_gui }}/{{ variables.domain }})
+
+            _Added by the workflow {{ workflow.name }} ({{ variables.run_mode }} run), execution [{{ execution.id }}]({{ execution.url }})._
+
+      # -----------------------------------------------------------------------
+      # 5. Human approval: ask an analyst before blocking the domain
+      # -----------------------------------------------------------------------
+      # The workflow pauses here, with the status WAITING_FOR_INPUT, until
+      # someone submits the form.  To answer, open the paused run in
+      # Workflows -> Executions.  In 9.4 the step has no timeout of its own,
+      # and the answer is in steps.approval_gate.output.
+      - name: approval_gate
+        type: waitForInput
+        with:
+          message: |
+            ## Approve blocking `{{ variables.domain }}`?
+
+            **{{ variables.host_name }}** (`{{ variables.user_name }}`) looked up this domain.
+
+            VirusTotal verdict: **{{ variables.verdict | upcase }}** ({{ variables.malicious }} of {{ variables.engines }} engines: malicious).
+
+            [Read the case and the VirusTotal report]({{ kibanaUrl }}/app/security/cases/{{ steps.create_case.output.case.id }})
+
+            Tick the box to add the domain to the blocklist. Leave it clear to take no action.
+          schema:
+            type: object
+            properties:
+              approved:
+                type: boolean
+                title: "Block this domain"
+              notes:
+                type: string
+                title: "Reason for your decision"
+            required: ["approved"]
+
+      # The gate: the blocking step only runs if the analyst approved.
+      - name: apply_decision
+        type: if
+        condition: "steps.approval_gate.output.approved : true"
+        steps:
+          - name: add_to_blocklist
+            type: elasticsearch.index
+            with:
+              index: ch16-domain-blocklist
+              id: "{{ variables.domain }}"
+              document:
+                "@timestamp": "{{ now | date: '%Y-%m-%dT%H:%M:%S.%L%z' }}"
+                domain: "{{ variables.domain }}"
+                verdict: "{{ variables.verdict }}"
+                case_id: "{{ steps.create_case.output.case.id }}"
+                notes: "{{ steps.approval_gate.output.notes | default: 'none' }}"
+
+          - name: record_approval
+            type: cases.addComment
+            with:
+              case_id: "{{ steps.create_case.output.case.id }}"
+              comment: |
+                **Approved:** `{{ variables.domain }}` was added to the blocklist.
+
+                Reason: {{ steps.approval_gate.output.notes | default: 'none given' }}
+        else:
+          - name: record_rejection
+            type: cases.addComment
+            with:
+              case_id: "{{ steps.create_case.output.case.id }}"
+              comment: |
+                **Not approved:** `{{ variables.domain }}` was not blocked.
+
+                Reason: {{ steps.approval_gate.output.notes | default: 'none given' }}
+
+      - name: log_result
+        type: console
+        with:
+          message: >-
+            {{ variables.domain }}: VirusTotal verdict {{ variables.verdict }}
+            ({{ variables.malicious }} of {{ variables.engines }} engines malicious).
+            Case {{ steps.create_case.output.case.id }}:
+            {{ kibanaUrl }}/app/security/cases/{{ steps.create_case.output.case.id }}

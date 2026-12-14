@@ -1,0 +1,132 @@
+# =============================================================================
+# Chapter 16 — Indicator match rule: AbuseCH JA3 Fingerprint Match
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The rule body below is a minimal version: it contains only what is needed
+# to run the rule. indicator_match_abusech_ja3.json (and the .ndjson import
+# file) also include the investigation guide, MITRE ATT&CK mapping and tags.
+# Use one method or the other: both use the same rule_id, so creating a rule
+# that already exists returns a 409 conflict.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data is present
+# -----------------------------------------------------------------------------
+
+# The indicator, in the same format as the AbuseCH integration. If you also
+# run the integration, its copies of the feed are included here too.
+GET logs-ti_abusech.ja3_fingerprints-*/_search
+{
+  "query": { "term": { "threat.indicator.name": "ffefafdb86336d057eda5fdf02b3d5ce" } },
+  "_source": [ "@timestamp", "threat.feed.name", "threat.indicator" ]
+}
+
+# TLS connections per host. Chromium-based clients (Chrome, Edge, Teams)
+# produce a different JA3 hash on almost every connection.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-network_traffic.tls-ch16intel
+    | STATS connections = COUNT(*), fingerprints = COUNT_DISTINCT(tls.client.ja3)
+        BY host.name
+    | SORT host.name
+  """
+}
+
+# The most common fingerprints. Outlook, OneDrive and Windows services share
+# one, because JA3 identifies the TLS library, not the application.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-network_traffic.tls-ch16intel
+    | STATS connections = COUNT(*), hosts = COUNT_DISTINCT(host.name),
+            servers = VALUES(tls.client.server_name)
+        BY tls.client.ja3
+    | SORT connections DESC
+    | LIMIT 5
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Try the match by hand
+#    The rule takes each indicator value and searches the source events for
+#    it. This search does the same for the Tofsee fingerprint, and should
+#    return only the historic attack.
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-network_traffic.tls-ch16intel
+    | WHERE tls.client.ja3 == "ffefafdb86336d057eda5fdf02b3d5ce"
+    | KEEP @timestamp, host.name, destination.ip, destination.port,
+           tls.client.server_name, tls.client.ja3
+    | SORT @timestamp
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Create the rule
+# -----------------------------------------------------------------------------
+
+POST kbn:/api/detection_engine/rules
+{
+  "rule_id": "c16-threat-match-abusech-ja3",
+  "name": "Chapter 16 - AbuseCH JA3 Fingerprint Match",
+  "description": "Detects a TLS connection whose client JA3 fingerprint is listed in the AbuseCH JA3 Fingerprint Blacklist.",
+  "type": "threat_match",
+  "language": "kuery",
+  "index": ["logs-network_traffic.tls-*"],
+  "query": "tls.client.ja3 : *",
+  "threat_index": ["logs-ti_abusech.ja3_fingerprints-*"],
+  "threat_query": "@timestamp >= \"now-30d/d\" and event.dataset : \"ti_abusech.ja3_fingerprints\" and threat.indicator.name : *",
+  "threat_language": "kuery",
+  "threat_mapping": [
+    { "entries": [ { "field": "tls.client.ja3", "type": "mapping", "value": "threat.indicator.name" } ] }
+  ],
+  "threat_indicator_path": "threat.indicator",
+  "severity": "high",
+  "risk_score": 73,
+  "interval": "5m",
+  "from": "now-9m",
+  "enabled": true,
+  "tags": ["Chapter 16", "Custom Rule", "Rule Type: Indicator Match"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Check the alerts after running: python generate_indicator_match_rule_data.py --attack
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 1 hour
+      AND kibana.alert.rule.rule_id == "c16-threat-match-abusech-ja3"
+    | STATS alerts = COUNT(*) BY kibana.alert.rule.name, host.name, destination.ip
+  """
+}
+
+# The enrichment the rule adds to each alert: which indicator matched, on
+# which field, and what the feed says about it.
+GET .alerts-security.alerts-default/_search
+{
+  "size": 1,
+  "query": { "term": { "kibana.alert.rule.rule_id": "c16-threat-match-abusech-ja3" } },
+  "sort": [ { "@timestamp": "desc" } ],
+  "_source": [ "@timestamp", "host.name", "destination.ip", "tls.client.ja3",
+               "threat.enrichments" ]
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Delete the rule when you have finished
+# -----------------------------------------------------------------------------
+
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-threat-match-abusech-ja3

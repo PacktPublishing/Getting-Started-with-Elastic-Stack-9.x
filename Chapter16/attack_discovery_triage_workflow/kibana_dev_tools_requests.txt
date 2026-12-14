@@ -1,0 +1,53 @@
+# =============================================================================
+# Chapter 16 — Attack Discovery AI Triage workflow
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The workflow itself is created in the workflow editor. See the README.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check there are alerts for Attack Discovery to analyze
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 24 hours AND kibana.alert.workflow_status == "open"
+    | STATS alerts = COUNT(*) BY host.name, kibana.alert.rule.name
+    | SORT host.name, alerts DESC
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Find a discovery to triage
+#    Copy an "id" from the response into the workflow's discovery_id input.
+# -----------------------------------------------------------------------------
+
+GET kbn:/api/attack_discovery/_find?status=open&start=now-24h&end=now&with_replacements=true&per_page=10
+
+
+# -----------------------------------------------------------------------------
+# 3. Check the case the workflow opened
+# -----------------------------------------------------------------------------
+
+# Cases opened by the workflow, newest first. Copy an "id" for the next request.
+# The tags include the discovery ID and the agent's conversation ID.
+GET kbn:/api/cases/_find?tags=ai-triage&sortField=createdAt&sortOrder=desc&perPage=5
+
+# The comments on a case, including the AI triage and its traceability table.
+# Replace <case_id> with an id from the previous request.
+GET kbn:/api/cases/<case_id>/comments/_find
+
+
+# -----------------------------------------------------------------------------
+# 4. Check the agent's conversation
+#    Replace <conversation_id> with the ID from the traceability table.
+#    Conversations are private, so run this as the user the workflow ran as.
+# -----------------------------------------------------------------------------
+
+GET kbn:/api/agent_builder/conversations/<conversation_id>

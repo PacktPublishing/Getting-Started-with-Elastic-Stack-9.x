@@ -1,0 +1,152 @@
+# =============================================================================
+# Chapter 16 — Workflow response action: DNS Lookup of Known Malicious Domain
+#
+# Paste these requests into Kibana Dev Tools (Console). The "kbn:" prefix
+# sends the request to the Kibana API instead of Elasticsearch.
+#
+# The rule body below is a minimal version: it contains only what is needed
+# to run the rule. dns_known_malicious_domain.json (and the .ndjson import
+# file) also include the investigation guide, MITRE ATT&CK mapping and tags.
+# Use one method or the other: both use the same rule_id, so creating a rule
+# that already exists returns a 409 conflict.
+#
+# The workflow itself is created in the workflow editor, and attached to the
+# rule in the rule's Actions settings. See the README.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Check the generated data is present
+# -----------------------------------------------------------------------------
+
+# Events per host and type. Every lookup_result is followed by a connection.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.*-ch16workflow
+    | STATS events = COUNT(*) BY host.name, event.action
+    | SORT host.name, event.action
+  """
+}
+
+# The domains looked up in the last week, and which processes looked them up.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.network-ch16workflow
+    | WHERE event.action == "lookup_result"
+    | STATS lookups = COUNT(*), hosts = COUNT_DISTINCT(host.name),
+            processes = VALUES(process.name)
+        BY dns.question.name
+    | SORT lookups DESC
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 2. Try the rule query by hand
+#    Should return only the historic attack: wks-fin-02, two days ago at
+#    about 10:47 UTC.
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.network-ch16workflow
+    | WHERE event.category == "network" AND event.action == "lookup_result"
+      AND dns.question.name == "malware.wicar.org"
+    | KEEP @timestamp, host.name, user.name, process.name, dns.question.name,
+           dns.resolved_ip
+    | SORT @timestamp
+  """
+}
+
+# What happened around the lookup: Outlook started Edge with the link.
+POST _query?format=txt
+{
+  "query": """
+    FROM logs-endpoint.events.process-ch16workflow
+    | WHERE process.name == "msedge.exe" AND process.parent.name == "OUTLOOK.EXE"
+    | KEEP @timestamp, host.name, user.name, process.parent.name, process.command_line
+    | SORT @timestamp
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 3. Create the rule
+#    Attach the workflow afterwards, from the rule's Actions settings.
+# -----------------------------------------------------------------------------
+
+POST kbn:/api/detection_engine/rules
+{
+  "rule_id": "c16-query-known-malicious-domain",
+  "name": "Chapter 16 - DNS Lookup of Known Malicious Domain",
+  "description": "Detects a DNS lookup for a domain on the known malicious domain list.",
+  "type": "query",
+  "language": "kuery",
+  "index": ["logs-endpoint.events.network-*"],
+  "query": "event.category : \"network\" and event.action : \"lookup_result\" and dns.question.name : \"malware.wicar.org\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "interval": "5m",
+  "from": "now-9m",
+  "enabled": true,
+  "tags": ["Chapter 16", "Custom Rule", "Rule Type: Query", "Response: Workflow"]
+}
+
+
+# -----------------------------------------------------------------------------
+# 4. Check the alert after running: python generate_workflow_response_action_data.py --attack
+# -----------------------------------------------------------------------------
+
+POST _query?format=txt
+{
+  "query": """
+    FROM .alerts-security.alerts-default
+    | WHERE @timestamp > NOW() - 1 hour
+      AND kibana.alert.rule.rule_id == "c16-query-known-malicious-domain"
+    | KEEP @timestamp, host.name, user.name, process.name, dns.question.name,
+           kibana.alert.workflow_status
+    | SORT @timestamp DESC
+  """
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Check the case the workflow opened
+# -----------------------------------------------------------------------------
+
+# Cases opened by the workflow, newest first. Copy an "id" for the next request.
+GET kbn:/api/cases/_find?tags=virustotal&sortField=createdAt&sortOrder=desc&perPage=5
+
+# The comments on a case, including the VirusTotal report.
+# Replace <case_id> with an id from the previous request.
+GET kbn:/api/cases/<case_id>/comments/_find
+
+
+# -----------------------------------------------------------------------------
+# 6. Approval gate (workflow with approval only)
+# -----------------------------------------------------------------------------
+
+# The domains an analyst has approved for blocking.
+GET ch16-domain-blocklist/_search
+
+# Answer a paused run without opening it. Replace <execution_id> with the ID
+# from the run in Workflows -> Executions.
+POST kbn:/api/workflows/executions/<execution_id>/resume
+{
+  "input": {
+    "approved": true,
+    "notes": "Confirmed malicious on VirusTotal."
+  }
+}
+
+
+# -----------------------------------------------------------------------------
+# 7. Delete the rule when you have finished
+#    Delete the cases from Security -> Cases, and the workflow from the
+#    Workflows page.
+# -----------------------------------------------------------------------------
+
+DELETE kbn:/api/detection_engine/rules?rule_id=c16-query-known-malicious-domain
