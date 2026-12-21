@@ -38,12 +38,12 @@ POST _query?format=txt
   "query": """
     FROM logs-endpoint.events.process-ch15esql
     | WHERE host.os.type == "windows" AND event.type == "start"
-    | EVAL Esql.process_name = TO_LOWER(process.name)
-    | WHERE Esql.process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
-    | STATS Esql.discovery_tool_count = COUNT_DISTINCT(Esql.process_name),
-            Esql.discovery_tools = VALUES(Esql.process_name)
+    | EVAL process_name = TO_LOWER(process.name)
+    | WHERE process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
+    | STATS discovery_tool_count = COUNT_DISTINCT(process_name),
+            discovery_tools = VALUES(process_name)
         BY host.name, user.name
-    | SORT Esql.discovery_tool_count DESC
+    | SORT discovery_tool_count DESC
   """
 }
 
@@ -62,15 +62,15 @@ POST kbn:/api/detection_engine/rules
   "query": """
 FROM logs-endpoint.events.process-*
 | WHERE host.os.type == "windows" AND event.type == "start"
-| EVAL Esql.process_name = TO_LOWER(process.name)
-| WHERE Esql.process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
-| STATS Esql.discovery_tool_count = COUNT_DISTINCT(Esql.process_name),
-        Esql.discovery_tools = VALUES(Esql.process_name),
-        Esql.parent_process_names = VALUES(process.parent.name),
-        Esql.event_count = COUNT(*)
+| EVAL process_name = TO_LOWER(process.name)
+| WHERE process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
+| STATS discovery_tool_count = COUNT_DISTINCT(process_name),
+        discovery_tools = VALUES(process_name),
+        parent_process_names = VALUES(process.parent.name),
+        event_count = COUNT(*)
     BY host.name, user.name
-| WHERE Esql.discovery_tool_count >= 4
-| KEEP host.name, user.name, Esql.*
+| WHERE discovery_tool_count >= 4
+| KEEP host.name, user.name, discovery_tool_count, discovery_tools, parent_process_names, event_count
 """,
   "severity": "medium",
   "risk_score": 47,

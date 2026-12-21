@@ -15,15 +15,15 @@ Events use the same shape as the **Elastic Defend** integration. You do **not** 
 ```esql
 FROM logs-endpoint.events.process-*
 | WHERE host.os.type == "windows" AND event.type == "start"
-| EVAL Esql.process_name = TO_LOWER(process.name)
-| WHERE Esql.process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
-| STATS Esql.discovery_tool_count = COUNT_DISTINCT(Esql.process_name),
-        Esql.discovery_tools = VALUES(Esql.process_name),
-        Esql.parent_process_names = VALUES(process.parent.name),
-        Esql.event_count = COUNT(*)
+| EVAL process_name = TO_LOWER(process.name)
+| WHERE process_name IN ("whoami.exe", "ipconfig.exe", "systeminfo.exe", "net.exe", "net1.exe", "nltest.exe", "tasklist.exe", "hostname.exe", "quser.exe", "netstat.exe")
+| STATS discovery_tool_count = COUNT_DISTINCT(process_name),
+        discovery_tools = VALUES(process_name),
+        parent_process_names = VALUES(process.parent.name),
+        event_count = COUNT(*)
     BY host.name, user.name
-| WHERE Esql.discovery_tool_count >= 4
-| KEEP host.name, user.name, Esql.*
+| WHERE discovery_tool_count >= 4
+| KEEP host.name, user.name, discovery_tool_count, discovery_tools, parent_process_names, event_count
 ```
 
 | Step | Meaning |
@@ -33,7 +33,7 @@ FROM logs-endpoint.events.process-*
 | `EVAL … TO_LOWER(process.name)` | Make the name lower case, because ES\|QL comparisons are case-sensitive |
 | `WHERE … IN (…)` | Keep only built-in discovery tools |
 | `STATS … BY host.name, user.name` | For each user on each computer, count how many **different** tools they ran |
-| `WHERE Esql.discovery_tool_count >= 4` | Alert only when four or more different tools were used |
+| `WHERE discovery_tool_count >= 4` | Alert only when four or more different tools were used |
 | `KEEP …` | Show the host, user and the counts in the alert |
 
 Kibana runs the query over the rule's time window (the last 9 minutes), so "four different tools" means "four different tools within a few minutes".
@@ -140,7 +140,7 @@ The live attack (`--attack`) starts 2 minutes before the run on `wks-fin-02`. Th
 
 ### Expected alert after `--attack`
 
-One alert with `host.name: wks-fin-02`, `user.name: s.kowalski`, `Esql.discovery_tool_count: 6` and the six tool names in `Esql.discovery_tools`.
+One alert with `host.name: wks-fin-02`, `user.name: s.kowalski`, `discovery_tool_count: 6` and the six tool names in `discovery_tools`.
 
 ---
 

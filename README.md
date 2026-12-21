@@ -25,6 +25,8 @@ The code is organized into one folder per chapter, for example, [`Chapter09`](Ch
 
 Many files contain placeholders such as `<elasticsearch_host>`, `<your_api_key>`, or `<your_enrollment_token>`. Replace these with the values from your own lab environment before you use them. Never commit real credentials to a repository.
 
+The code is licensed under the MIT License. A few files come from third parties and keep their own license or terms: see [NOTICES.md](NOTICES.md).
+
 | Chapter | Title | Companion files |
 | ------- | ----- | --------------- |
 | 1 | Introduction to the Elastic Platform | — |
