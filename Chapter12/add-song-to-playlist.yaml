@@ -1,0 +1,27 @@
+name: Add song to playlist
+description: Adds a song from the catalog to a named playlist.
+
+triggers:
+  - type: manual
+
+inputs:
+  - name: song_title
+    type: string
+    required: true
+  - name: artist
+    type: string
+    required: true
+  - name: playlist
+    type: string
+    default: favorites
+
+steps:
+  - name: record_pick
+    type: elasticsearch.index
+    with:
+      index: playlist_picks
+      document:
+        title: "{{ inputs.song_title }}"
+        artist: "{{ inputs.artist }}"
+        playlist: "{{ inputs.playlist }}"
+        added_at: "${{ execution.startedAt }}"

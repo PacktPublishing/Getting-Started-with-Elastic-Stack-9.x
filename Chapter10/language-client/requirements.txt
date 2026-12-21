@@ -1,1 +1,2 @@
 elasticsearch>=9.0,<10
+urllib3>=2.8.0

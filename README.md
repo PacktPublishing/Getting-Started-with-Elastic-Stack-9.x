@@ -21,7 +21,7 @@ This book covers the following topics:
 
 ## Instructions and navigation
 
-The code is organized into one folder per chapter, for example, [`Chapter09`](Chapter09). Only chapters with companion files have a folder. Each chapter folder has a README that describes its files.
+The code is organized into one folder per chapter, for example, [`Chapter09`](Chapter09). Links to the old `Chapters/Chapter N` folders still work: [`Chapters`](Chapters) points you to the new location. Only chapters with companion files have a folder. Each chapter folder has a README that describes its files.
 
 Many files contain placeholders such as `<elasticsearch_host>`, `<your_api_key>`, or `<your_enrollment_token>`. Replace these with the values from your own lab environment before you use them. Never commit real credentials to a repository.
 
@@ -34,7 +34,7 @@ Many files contain placeholders such as `<elasticsearch_host>`, `<your_api_key>`
 | 5 | Structuring and Organizing Your Elasticsearch Indices | [Chapter05](Chapter05) |
 | 6 | Cost and Resilience: Managing Data Over Time | [Chapter06](Chapter06) |
 | 7 | Manipulating and Alerting on Data with Elasticsearch | [Chapter07](Chapter07) |
-| 8 | Running Machine Learning Jobs on Elasticsearch | — |
+| 8 | Running Machine Learning Jobs on Elasticsearch | [Chapter08](Chapter08) |
 | 9 | Unlocking Data Sources: A Guide to Elastic's Ingestion Tools | [Chapter09](Chapter09) |
 | 10 | Processing, Transforming and Normalizing Data with Elastic | [Chapter10](Chapter10) |
 | 11 | Building Search Experiences | [Chapter11](Chapter11) |
@@ -42,7 +42,7 @@ Many files contain placeholders such as `<elasticsearch_host>`, `<your_api_key>`
 | 13 | Observing Applications and Infrastructure | [Chapter13](Chapter13) |
 | 14 | Accelerate Root Cause Analysis using Generative AI, AIOps and Machine Learning | [Chapter14](Chapter14) |
 | 15 | Security Threat Detection and Response using the Elastic Stack | [Chapter15](Chapter15) |
-| 16 | Advanced Detections and Agentic SOC Operations | — |
+| 16 | Advanced Detections and Agentic SOC Operations | [Chapter16](Chapter16) |
 | 17 | Architecting the Elastic Stack | — |
 
 ## Following is what you need for this book
@@ -58,7 +58,7 @@ The examples were tested on Elastic Stack 9.4.2. Later 9.x releases should work 
 | Software required | Chapters | OS required |
 | ----------------- | -------- | ----------- |
 | Elastic Stack 9.4.x (Elasticsearch, Kibana, Elastic Agent, Logstash) | 2–17 | Linux (Ubuntu 22.04 or 24.04 recommended) |
-| Python 3.8+ | 9, 10, 14, 15, 16 | Linux, macOS, or Windows |
+| Python 3.10+ | 9, 10, 14, 15, 16 | Linux, macOS, or Windows |
 | Node.js 22+ | 12 | Linux, macOS, or Windows |
 | An LLM connector (for example, OpenAI, Azure OpenAI, or Amazon Bedrock) | 12, 14, 16 | — |
 | Azure subscription (optional, for the CSPM example) | 15 | — |

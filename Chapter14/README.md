@@ -1,6 +1,6 @@
 # Chapter 14: Accelerate Root Cause Analysis using Generative AI, AIOps and Machine Learning
 
-The data generators need Python 3.8 or later. Each has its own README with setup steps.
+The data generators need Python 3.10 or later. Each has its own README with setup steps.
 
 | Folder | Description |
 | ------ | ----------- |

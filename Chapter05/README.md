@@ -34,3 +34,7 @@ GET songs/_count
 ```
 
 The response shows `"count": 500`.
+
+## Dev Tools requests
+
+[`dev-tools-requests.txt`](dev-tools-requests.txt) has every request from the chapter, in order, so you can paste them into Kibana Dev Tools instead of retyping them. Example responses are left out.

@@ -63,7 +63,7 @@ Open the conversation to see each question the agent answered and the tools it u
 
 Attack Discovery needs several related alerts. The Chapter 15 labs write separate attacks on the same workstation, `wks-fin-02`, so they make a good starting point:
 
-1. Follow the READMEs in `Chapter 15/prebuilt_rules_data_generator` and `Chapter 15/custom_eql_rule_data_generator` to install and enable their rules.
+1. Follow the READMEs in [`Chapter15/prebuilt_rules_data_generator`](../../Chapter15/prebuilt_rules_data_generator) and [`Chapter15/custom_eql_rule_data_generator`](../../Chapter15/custom_eql_rule_data_generator) to install and enable their rules.
 2. Run each generator with `--attack`, and wait for the alerts.
 3. Go to **Security → Attack Discovery** (or **Detections → Views → Attacks**), select your model and generate discoveries.
 

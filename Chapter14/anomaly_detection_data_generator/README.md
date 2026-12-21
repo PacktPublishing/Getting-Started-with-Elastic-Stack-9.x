@@ -8,7 +8,7 @@ Three anomalies are embedded in the dataset — one per metric type, each on a d
 
 ## Prerequisites
 
-- Python 3.8 or later
+- Python 3.10 or later
 - Access to an Elasticsearch 9 cluster (local or cloud)
 - An API key or username/password with permissions to create index templates and write to data streams
 

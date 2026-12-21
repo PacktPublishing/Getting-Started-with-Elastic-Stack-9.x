@@ -27,7 +27,7 @@ So the job needs a history to learn from, and it must be **running in real time*
 
 ## Prerequisites
 
-- Python 3.8 or later
+- Python 3.10 or later
 - An Elasticsearch 9.4 cluster with Kibana and Elastic Security
 - A **Platinum** or **Enterprise** licence, or a trial, for machine learning (**Stack Management → License management → Start a 30-day trial**)
 - At least one machine learning node (Elastic Cloud: enable machine learning in the deployment)

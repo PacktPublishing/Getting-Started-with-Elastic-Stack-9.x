@@ -1,0 +1,34 @@
+# Chapter 12 – Kibana Dev Tools requests
+# Requests from the chapter, in order. Paste each into Dev Tools (Console) and run it.
+
+# Initializing a Search UI project
+
+# Copy the "encoded" value from the response into ES_API_KEY (see search-ui-songs/README.md).
+POST _security/api_key
+{
+  "name": "search-ui-songs",
+  "role_descriptors": {
+    "songs_read": {
+      "indices": [
+        {
+          "names": ["songs_semantic"],
+          "privileges": ["read"]
+        }
+      ]
+    }
+  }
+}
+
+# Connecting agents to actions with Elastic Workflows
+
+PUT playlist_picks
+{
+  "mappings": {
+    "properties": {
+      "title":    { "type": "keyword" },
+      "artist":   { "type": "keyword" },
+      "playlist": { "type": "keyword" },
+      "added_at": { "type": "date" }
+    }
+  }
+}

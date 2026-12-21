@@ -44,7 +44,7 @@ The full rule definition, with investigation guide and MITRE ATT&CK mapping, is 
 
 ## Prerequisites
 
-- Python 3.8 or later
+- Python 3.10 or later
 - An Elasticsearch 9 cluster with Kibana and Elastic Security
 - An API key or username/password that can create index templates, write to data streams and manage detection rules
 

@@ -1,6 +1,6 @@
 # Chapter 15: Security Threat Detection and Response using the Elastic Stack
 
-Sample data generators for testing detection rules. Each needs Python 3.8 or later and has its own README with setup steps. Each `rules` folder holds the rule definition and the Kibana Dev Tools requests to create it.
+Sample data generators for testing detection rules. Each needs Python 3.10 or later and has its own README with setup steps. Each `rules` folder holds the rule definition and the Kibana Dev Tools requests to create it.
 
 | Folder | Description |
 | ------ | ----------- |

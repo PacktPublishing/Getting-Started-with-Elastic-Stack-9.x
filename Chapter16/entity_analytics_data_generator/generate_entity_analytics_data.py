@@ -79,7 +79,7 @@ CONFIG = {
 
     # Kibana endpoint (include scheme and port).  The lab detection rules are
     # created through the Kibana API, so this script needs both.
-    "kibana_url": "http://127.0.0.1:5601",
+    "kibana_url": "https://127.0.0.1:5601",
 
     # Kibana space to work in.  Entity analytics must be turned on in this space.
     "kibana_space": "default",

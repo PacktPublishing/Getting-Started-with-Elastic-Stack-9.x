@@ -18,7 +18,7 @@ Events use the same shape as the **Elastic Defend** integration. You do **not** 
 
 ## Prerequisites
 
-- Python 3.8 or later
+- Python 3.10 or later
 - **Elastic Stack 9.4 or later** with Kibana and Elastic Security. Watchlists and the entity store APIs used here were introduced in 9.4.
 - **Entity analytics turned on** in the Kibana space you use (see below)
 - An API key or username/password that can create index templates, write to data streams, manage detection rules, and manage entity analytics
@@ -50,7 +50,7 @@ Open `generate_entity_analytics_data.py` and edit the `CONFIG` block near the to
 | Setting | Description | Default |
 |---|---|---|
 | `es_url` | Elasticsearch endpoint including scheme and port | `https://127.0.0.1:9200` |
-| `kibana_url` | Kibana endpoint including scheme and port. Use `https://` if Kibana has TLS turned on | `http://127.0.0.1:5601` |
+| `kibana_url` | Kibana endpoint including scheme and port. Use `http://` if Kibana does not have TLS turned on | `https://127.0.0.1:5601` |
 | `kibana_space` | Kibana space to work in. Entity analytics must be turned on in this space | `default` |
 | `api_key` | Base64-encoded API key (recommended), used for Elasticsearch and Kibana | _(empty)_ |
 | `username` | Username, used only when `api_key` is empty | `elastic` |

@@ -1,0 +1,155 @@
+# Chapter 8 – Kibana Dev Tools requests
+# Requests from the chapter, in order. Paste each into Dev Tools (Console) and run it.
+
+# Adding an ML node to a cluster
+
+PUT _cluster/settings
+{
+  "persistent": { "xpack.ml.use_auto_machine_memory_percent": true }
+}
+
+# Using pivot and latest
+
+POST _transform/_preview
+{
+  "source": { "index": "kibana_sample_data_ecommerce" },
+  "pivot": {
+    "group_by": { "customer_id": { "terms": { "field": "customer_id" }}},
+    "aggregations": {
+      "order_count":  { "value_count": { "field": "order_id" }},
+      "total_spent":  { "sum": { "field": "taxful_total_price" }}
+    }
+  }
+}
+
+# Detecting anomalies across multiple metrics
+
+PUT _ml/anomaly_detectors/flights-by-carrier
+{
+  "analysis_config": {
+    "bucket_span": "1h",
+    "detectors": [
+      { "function": "high_count", "partition_field_name": "Carrier" },
+      { "function": "high_mean", "field_name": "FlightDelayMin", "partition_field_name": "Carrier" }
+    ],
+    "influencers": ["Carrier", "OriginCityName"]
+  },
+  "data_description": { "time_field": "timestamp" },
+  "datafeed_config": { "indices": ["kibana_sample_data_flights"]}
+}
+
+POST _ml/anomaly_detectors/flights-by-carrier/_open
+
+POST _ml/datafeeds/flights-by-carrier/_start
+{ "end": "now" }
+
+GET _ml/anomaly_detectors/flights-by-carrier/results/records?sort=record_score&desc=true&size=3
+
+# Running population analysis
+
+PUT _ml/anomaly_detectors/flights-airport-population
+{
+  "analysis_config": {
+    "bucket_span": "1h",
+    "detectors": [
+      { "function": "high_mean", "field_name": "FlightDelayMin", "over_field_name": "OriginAirportID" }
+    ],
+    "influencers": ["OriginAirportID"]
+  },
+  "data_description": { "time_field": "timestamp" },
+  "datafeed_config": { "indices": ["kibana_sample_data_flights"]}
+}
+
+# Finding outliers with data frame analytics
+
+PUT _ml/data_frame/analytics/flights-outliers
+{
+  "source": { "index": "kibana_sample_data_flights" },
+  "dest": { "index": "flights-outliers" },
+  "analysis": { "outlier_detection": {} },
+  "analyzed_fields": {
+    "includes": ["AvgTicketPrice", "DistanceKilometers", "FlightTimeMin", "FlightDelayMin"]
+  }
+}
+
+POST _ml/data_frame/analytics/flights-outliers/_start
+
+GET flights-outliers/_search
+{
+  "size": 3,
+  "sort": [ { "ml.outlier_score": "desc" } ]
+}
+
+# Configuring classification jobs
+
+PUT _ml/data_frame/analytics/flights-delay-classifier
+{
+  "source": { "index": "kibana_sample_data_flights" },
+  "dest": { "index": "flights-delay-classifier" },
+  "analysis": {
+    "classification": {
+      "dependent_variable": "FlightDelay",
+      "training_percent": 80,
+      "num_top_feature_importance_values": 4
+    }
+  },
+  "analyzed_fields": {
+    "includes": ["FlightDelay", "Carrier", "OriginWeather", "DestWeather", "DistanceKilometers", "dayOfWeek"]
+  }
+}
+
+POST _ml/data_frame/analytics/flights-delay-classifier/_start
+
+# Configuring regression jobs
+
+PUT _ml/data_frame/analytics/flights-price-regression
+{
+  "source": { "index": "kibana_sample_data_flights" },
+  "dest": { "index": "flights-price-regression" },
+  "analysis": {
+    "regression": { "dependent_variable": "AvgTicketPrice", "training_percent": 80 }
+  },
+  "analyzed_fields": {
+    "includes": ["AvgTicketPrice", "Carrier", "DistanceKilometers", "FlightTimeMin", "DestRegion", "OriginRegion"]
+  }
+}
+
+POST _ml/data_frame/analytics/flights-price-regression/_start
+
+POST _ml/data_frame/_evaluate
+{
+  "index": "flights-price-regression",
+  "query": { "term": { "ml.is_training": false } },
+  "evaluation": {
+    "regression": {
+      "actual_field": "AvgTicketPrice",
+      "predicted_field": "ml.AvgTicketPrice_prediction",
+      "metrics": { "r_squared": {}, "mse": {} }
+    }
+  }
+}
+
+# Calling a trained model directly
+
+POST _ml/trained_models/elastic__distilbert-base-uncased-finetuned-conll03-english/_infer
+{
+  "docs": [
+    { "text_field": "Holden ordered Naomi, Amos and Alex to take the Rocinante through the Ring Gate to Ilus while the OPA and MCRN argued over jurisdiction." }
+  ]
+}
+
+POST _ml/trained_models/elastic__distilbert-base-uncased-finetuned-conll03-english/deployment/_stop
+
+POST _ml/trained_models/lang_ident_model_1/_infer
+{
+  "docs": [
+    { "text": "Le vol pour Paris est retardé de deux heures." },
+    { "text": "Der Flug nach Berlin wurde gestrichen." }
+  ]
+}
+
+# Monitoring memory usage
+
+GET _ml/memory/_stats?human
+
+POST _ml/trained_models/.elser-2-elasticsearch/deployment/_stop?force=true

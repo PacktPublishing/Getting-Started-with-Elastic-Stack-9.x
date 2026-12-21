@@ -1,0 +1,279 @@
+# Chapter 5 – Kibana Dev Tools requests
+# Requests from the chapter, in order. Paste each into Dev Tools (Console) and run it.
+
+# ── Creating and configuring Elasticsearch indices ──────────────
+
+POST first_index/_doc/first_document
+{
+  "content": "Hello World!",
+  "numeral": 1
+}
+
+GET first_index
+
+# Defining mappings and configuring field behavior
+
+POST first_index/_doc/second_document
+{
+  "content": "Another Document",
+  "numeral": 2,
+  "future_date": "2099-12-31"
+}
+
+# ── Running basic searches against an index ─────────────────────
+
+GET first_index/_search
+{
+  "query": {
+    "simple_query_string": {
+      "query": "hello world"
+    }
+  }
+}
+
+GET first_index/_search?q=hello%20world
+
+GET first_index/_search
+{
+  "query": {
+    "multi_match": {
+      "query": "hello world",
+      "fields": ["*"]
+    }
+  }
+}
+
+GET first_index/_search
+{
+  "retriever": {
+    "standard": {
+      "query": {
+        "multi_match": {
+          "query": "hello world",
+          "fields": ["*"]
+        }
+      }
+    }
+  }
+}
+
+# The next two requests need the songs index. Load bulk_songs.ndjson first (see README.md).
+
+GET songs/_search
+{
+  "retriever": {
+    "standard": {
+      "query": {
+        "match": {
+          "title": "blank space"
+        }
+      },
+      "filter": {
+        "term": {
+          "artist.keyword": "Taylor Swift"
+        }
+      }
+    }
+  }
+}
+
+GET songs/_search
+{
+  "retriever": {
+    "standard": {
+      "query": {
+        "match": {
+          "title": "blank space"
+        }
+      }
+    }
+  },
+  "aggs": {
+    "artists": {
+      "terms": {
+        "field": "artist.keyword"
+      }
+    }
+  },
+  "post_filter": {
+    "term": {
+      "artist.keyword": "Taylor Swift"
+    }
+  }
+}
+
+# Runtime fields
+
+PUT runtime_example
+{
+  "mappings": {
+    "runtime": {
+      "day_of_week": {
+        "type": "keyword",
+        "script": {
+          "source": " emit(doc['@timestamp'].value.dayOfWeekEnum.getDisplayName(TextStyle.FULL, Locale.US))"
+        }
+      }
+    },
+    "properties": {
+      "@timestamp": {
+        "type": "date"
+      }
+    }
+  }
+}
+
+# Creating an index manually via the API
+
+PUT second_index
+{
+  "aliases": {
+    "2nd_index": {}
+  },
+  "mappings": {
+    "properties": {
+      "content": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "number_of_shards": 5,
+    "number_of_replicas": 1
+  }
+}
+
+# Working with index templates
+
+PUT _index_template/ends_with_index
+{
+  "index_patterns": ["*_index"],
+  "priority": 10,
+  "template": {
+    "mappings": {
+      "properties": {
+        "content": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "number_of_shards": 5,
+      "number_of_replicas": 1
+    }
+  }
+}
+
+PUT third_index
+{
+  "mappings": {
+    "properties": {
+      "numeral": {
+        "type": "long"
+      }
+    }
+  }
+}
+
+GET third_index
+
+# Building reusable component templates
+# Create the component templates in Kibana (Index Management) first, as in the chapter.
+
+PUT fourth_index
+
+GET fourth_index
+
+# ── Using aliases for flexible data access ──────────────────────
+
+GET _alias
+
+POST _aliases
+{
+  "actions": [
+    {
+      "remove": {
+        "index": "second_index",
+        "alias": "2nd_index"
+      }
+    },
+    {
+      "add": {
+        "index": "first_index",
+        "alias": "1st_index"
+      }
+    }
+  ]
+}
+
+POST _aliases
+{
+  "actions": [
+    {
+      "add": {
+        "index": "first_index",
+        "alias": "1st_index_2030",
+        "filter": {
+          "range": {
+            "future_date": {
+              "gte": "2030-01-01",
+              "lte": "2030-12-31"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+
+# ── Reindexing to evolve your data structure ────────────────────
+
+POST _create_from/first_index/first_index_v2
+{
+  "settings_override": {
+    "index": {
+      "number_of_shards": 3
+    }
+  }
+}
+
+POST _reindex
+{
+  "source": {
+    "index": "first_index"
+  },
+  "dest": {
+    "index": "first_index_v2"
+  }
+}
+
+POST _reindex?wait_for_completion=false
+{
+  "source": {
+    "index": "first_index",
+    "query": {
+      "match_all": {}
+    }
+  },
+  "script": {
+    "source": "ctx._source.numeral = ctx._source.numeral * 10;",
+    "lang": "painless"
+  },
+  "dest": {
+    "index": "third_index"
+  }
+}
+
+GET _tasks/<task_id>

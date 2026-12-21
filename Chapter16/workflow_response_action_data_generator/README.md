@@ -47,13 +47,13 @@ The verdict depends on how many of VirusTotal's engines flag the domain as malic
 | 0 | `clean` | Low |
 | Lookup failed | `unknown` | Medium |
 
-The full workflow is in [`workflows/chapter16_virustotal_domain_enrichment.yaml`](workflows/chapter16_virustotal_domain_enrichment.yaml). Every step is commented.
+The full workflow is in [`workflows/virustotal_domain_enrichment.yaml`](workflows/virustotal_domain_enrichment.yaml). Every step is commented.
 
 ---
 
 ## Human approval (approval gate)
 
-[`workflows/chapter16_virustotal_domain_enrichment_with_approval.yaml`](workflows/chapter16_virustotal_domain_enrichment_with_approval.yaml) is the same workflow with a human in the loop. After the case is filled in, it pauses and asks an analyst whether to block the domain. Nothing is blocked unless the analyst approves.
+[`workflows/virustotal_domain_enrichment_with_approval.yaml`](workflows/virustotal_domain_enrichment_with_approval.yaml) is the same workflow with a human in the loop. After the case is filled in, it pauses and asks an analyst whether to block the domain. Nothing is blocked unless the analyst approves.
 
 | Step | Type | What it does |
 |---|---|---|
@@ -106,7 +106,7 @@ VirusTotal results change over time. Before you start, open [the VirusTotal repo
 
 ## Prerequisites
 
-- Python 3.8 or later
+- Python 3.10 or later
 - An Elasticsearch and Kibana **9.4** cluster or later, with Elastic Security. Workflows are generally available from 9.4, and running a workflow from an alert needs 9.4.
 - An API key or username/password that can create index templates, write to data streams and manage detection rules
 - **All** privileges for **Analytics → Workflows**, and **All** for **Security → Cases**
@@ -203,7 +203,7 @@ Before enabling the rule, open **Rule preview**, select **Last week**, and confi
 ### 2. Create the workflow
 
 1. Go to **Workflows** (in the navigation menu, or search for it in the global search field).
-2. Click **Create a new workflow**, and replace the example in the editor with the contents of [`workflows/chapter16_virustotal_domain_enrichment.yaml`](workflows/chapter16_virustotal_domain_enrichment.yaml).
+2. Click **Create a new workflow**, and replace the example in the editor with the contents of [`workflows/virustotal_domain_enrichment.yaml`](workflows/virustotal_domain_enrichment.yaml).
 3. In `consts`, replace `PASTE-YOUR-VIRUSTOTAL-API-KEY` with your VirusTotal API key.
 4. Save the workflow. Check it is **enabled**: only enabled workflows can be attached to a rule or run from an alert.
 

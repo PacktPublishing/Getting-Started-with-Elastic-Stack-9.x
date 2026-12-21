@@ -36,20 +36,11 @@ The baseline contains activity that must NOT alert:
 Modes
 -----
     python generate_machine_learning_rule_data.py               # 60-day baseline + historic attack
-    python generate_machine_learning_rule_data.py --continuous  # live logons until Ctrl+C; Enter = attack
+    python generate_machine_learning_rule_data.py --continuous  # live logons, prints anomalies and alerts; Enter = attack
     python generate_machine_learning_rule_data.py --attack      # attack in the last minute, then exit
     python generate_machine_learning_rule_data.py --dry-run     # print samples, write nothing
 
---continuous keeps the job fed with live logons, so it stays in real time,
-and prints each new anomaly and alert as it appears.
-
-Data produced
--------------
-    logs-system.security-ch16ml   (System integration format, Windows Security log)
-
-Requirements
-------------
-    pip install -r requirements.txt
+Data stream: logs-system.security-ch16ml (System integration, Windows Security log)
 """
 
 import argparse
